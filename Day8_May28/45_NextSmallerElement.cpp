@@ -21,3 +21,35 @@ The first element smaller than 13 having index > 0 is 7.
 The first element smaller than 7 having index > 1 is 6.
 There are no elements smaller than 6 having index > 2.
 There are no elements smaller than 12 having index > 3.               */
+
+
+
+
+
+class Solution {
+  public:
+    vector<int> nextSmallerEle(vector<int>& arr) {
+        //  code here
+        int n = arr.size();
+        
+        vector<int> ans(n);
+        
+        stack<int> st;
+        
+        for(int i = n - 1; i >= 0; i--) {
+            while(!st.empty() && arr[i] <= st.top()) {
+                st.pop();
+            }
+            
+            if(st.empty()) {
+                ans[i] = -1;
+            }
+            else {
+                ans[i] = st.top();
+            }
+            
+            st.push(arr[i]);
+        }
+        return ans;
+    }
+};

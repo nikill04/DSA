@@ -42,7 +42,6 @@ bool validPalindrome(string s) {
     if(n < 1) return true;
     
     bool isPalindrome = true;
-    
     bool alreadyDeleted = false;
     int j = n - 1;
     for(int i = 0; i <= j; ) {

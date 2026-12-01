@@ -86,22 +86,23 @@ Time limit: 1 sec            */
  *
  *************************************************************************/
 
-Node * removeDuplicates(Node *head)
-{
-    // Write your code here
-    Node* temp = head;
-    while(temp != NULL && temp -> next != NULL) {
+    Node * temp = head;
+
+    while(temp && temp -> next) {
         if(temp -> data == temp -> next -> data) {
             Node * duplicate = temp -> next;
+
             temp -> next = duplicate -> next;
-            if(duplicate -> next != NULL) {
+            if(duplicate -> next) {
                 duplicate -> next -> prev = temp;
             }
+
             delete duplicate;
-        } else {
-            temp = temp -> next;         
+        }
+        else {
+            temp = temp -> next;
         }
     }
+
     return head;
-}
 

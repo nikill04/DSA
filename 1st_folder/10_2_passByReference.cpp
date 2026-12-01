@@ -53,7 +53,7 @@ int main() {
 
     int n = 5;
     int arr[n];
-    for(int i = 0, i < n; i++) {
+    for(int i = 0; i < n; i++) {
         cin >> arr[i];
     }
     doSomething4(arr, n);

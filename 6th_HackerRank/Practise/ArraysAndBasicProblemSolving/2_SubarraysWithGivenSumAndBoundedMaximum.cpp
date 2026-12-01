@@ -85,7 +85,7 @@ long countSubarraysWithSumAndMaxAtMost(vector<int> nums, long k, long M) {
         
         int sum = 0;
         for(int j = i; j < n; j++) {
-                if(nums[j] > M) break;
+            if(nums[j] > M) break;
             
             sum += nums[j];
             if(sum == k) ans++;

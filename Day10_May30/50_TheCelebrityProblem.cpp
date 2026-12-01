@@ -97,8 +97,11 @@ class Solution {
 
         // Step 2: Find a potential celebrity
         while (st.size() > 1) {
-            int A = st.top(); st.pop();
-            int B = st.top(); st.pop();
+            int A = st.top(); 
+            st.pop();
+            
+            int B = st.top(); 
+            st.pop();
 
             if (mat[A][B] == 1) {
                 // A knows B => A can't be celebrity

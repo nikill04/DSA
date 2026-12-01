@@ -70,3 +70,21 @@ public:
         // return Newhead;
     }
 };
+
+
+// class Solution {
+// public:
+//     ListNode* reverseList(ListNode* head) {
+//         if(!head || !(head -> next)) return head;
+
+//         ListNode* temp1 = head;
+//         ListNode* temp2 = head -> next;
+//         head -> next = NULL;
+
+//         ListNode* reversed = reverseList(temp2);
+//         temp2 -> next = temp1;
+
+//         return reversed;
+//     }
+
+// };

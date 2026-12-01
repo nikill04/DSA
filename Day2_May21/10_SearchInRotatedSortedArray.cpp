@@ -60,10 +60,10 @@ public:
             start = mid + 1;
             end = nums.size() - 1;
         }
-        else if(mid > 0 && target > nums[nums.size() - 1] && target <= nums[mid - 1]) {
+        else if(target > nums[nums.size() - 1] && target <= nums[mid - 1]) {
             start = 0;
             end = mid - 1;
-        } else return - 1;
+        } else return -1;
 
         mid = start + ((end - start) / 2);
         while(start <= end) {

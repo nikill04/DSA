@@ -23,21 +23,21 @@ class Solution {
   public:
     void pushZerosToEnd(vector<int>& arr) {
         // code here
-        int i = 0;
-        int j = 0;
-        
-        for( ; i < arr.size(); i++) {
-            if(arr[j] == 0) {
-                while(i < arr.size() && arr[i] == 0) {
-                    i++;
+        int i = 0;  // Points to the first zero in the vector
+        int j = 0;  // Points to the first non-zero element after the current first zero
+
+        for( ; j < arr.size(); j++) {
+            if(arr[i] == 0) {
+                while(j < arr.size() && arr[j] == 0) {
+                    j++;
                 }
                 
-                if(i < arr.size()) {
+                if(j < arr.size()) {
                     swap(arr[i], arr[j]);
                 }
             }
             
-            j++;
+            i++;
         }
     }
 };

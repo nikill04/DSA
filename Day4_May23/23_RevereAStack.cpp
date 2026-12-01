@@ -1,5 +1,6 @@
 /*
 REVERSE A STACK: https://www.geeksforgeeks.org/problems/reverse-a-stack/1
+For Better Understanding You can also go to : https://chatgpt.com/share/6a579569-d524-83ee-974a-41e99e7f201d => First prompt
 
 You are given a stack St. You have to reverse the stack using recursion.
 

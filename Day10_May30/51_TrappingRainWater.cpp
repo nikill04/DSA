@@ -34,7 +34,7 @@ public:
         // At any index how much water stored is dependent on it's previous greater block height and also the next greater block height. 
         // Simply, if you observe you can find out that at any index, the amount of stored is min(LeftGreatest, RightGreatest) - height[i]
         if(height.size() < 3) return 0;
-        stack<int> st;
+        
         vector<int> vec1, vec2;
         int maxi = 0, total = 0;
 

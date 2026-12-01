@@ -29,6 +29,8 @@ class Solution {
         // 1) This one is optimal, TIME - O(n) & SPACE - O(n)
         stack<pair<int, int>> s1, s2;
         vector<int> vec1, vec2;
+        // vec1 => This is for previous Smaller element for the current one(i.e., Smaller on Left) 
+        // vec2 => This is for Next smaller element on right for the current one
         vec2.resize(arr.size());
         
         int maxi = 0;

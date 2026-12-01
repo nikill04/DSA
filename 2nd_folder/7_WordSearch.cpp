@@ -93,18 +93,19 @@ public:
                     i = a + 1;
                     j = b;
             }
-            if( ans == true || i < 0 || i >= board.size() || j < 0 || j >= board[a].size() || visited[i][j] == 1 || board[i][j] != word[c]) {
-                    continue;
-                }
+            if(ans) return; // i.e., if already somewhere before the answer is found.
+            if(i < 0 || i >= board.size() || j < 0 || j >= board[a].size() || visited[i][j] == 1 || board[i][j] != word[c]) {
+                continue;
+            }
                 
-                if(c == word.size() - 1 && board[i][j] == word[c]) {
-                    ans = true;
-                    return;
-                }
+            if(c == word.size() - 1 && board[i][j] == word[c]) {
+                ans = true;
+                return;
+            }
 
-                visited[i][j] = 1;
-                finder(board, word, c + 1, i, j, visited);
-                visited[i][j] = -1;
+            visited[i][j] = 1;
+            finder(board, word, c + 1, i, j, visited);
+            visited[i][j] = -1;
         }
 
         return;

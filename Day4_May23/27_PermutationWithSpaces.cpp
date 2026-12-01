@@ -40,29 +40,26 @@ class Solution {
 
     vector<string> permutation(string s) {
         // Code Here
-        vector<string> vec;
-        if(s.empty()) return vec;
+        vector<string> ans;
         
-        // string outputString = s[0];  // => We can't do this as s[0] is a char and can't directly assign it to a string. So,
-        // string outputString(1, s[0]); // This creates a string of 1 character with s[0]. Clean and efficient.
-        // OR
-        string outputString;
-        outputString.push_back(s[0]);
-        string inputString = s;
-        inputString.erase(0, 1);
+        if(s.size() == 0) return ans;
         
-        solve(inputString, outputString, vec);
+        string current = "";
+        current += s[0];
+        
+        helper(s, current, 1, ans);
+        
+        return ans;
+        
     }
     
-    void solve(string inputString, string outputString, vector<string> &vec) {
-        if(inputString == "") {
-            vec.push_back(outputString);
+    void helper(string & s, string current, int ind, vector<string> & ans) {
+        if(ind == s.size()) {
+            ans.push_back(current);
             return;
         }
-        char ch = inputString[0];
-        inputString.erase(0, 1);
         
-        solve(inputString, outputString + " " + ch, vec);
-        solve(inputString, outputString + ch, vec);
+        helper(s, current + " " + s[ind], ind + 1, ans);
+        helper(s, current + s[ind], ind + 1, ans);
     }
 };

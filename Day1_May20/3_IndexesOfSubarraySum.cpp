@@ -1,5 +1,5 @@
 /* 
-INDEXES OF SUBARRAY SUM
+INDEXES OF SUBARRAY SUM : https://www.geeksforgeeks.org/problems/subarray-with-given-sum-1587115621/1
 
 Given an array arr[] containing only non-negative integers, your task is to find a continuous subarray (a contiguous sequence of elements) whose sum equals a specified value target. You need to return the 1-based indices of the leftmost and rightmost elements of this subarray. You need to find the first subarray whose sum is equal to the target.
 
@@ -39,6 +39,29 @@ class Solution {
                 return {i + 1, j + 1};
             }
         }
+        return {-1};
+
+
+
+        // code here
+        int i = 0, j = 0, sum = 0;
+        
+        int n = arr.size();
+        
+        while(j < n) {
+            if(sum == target) break;
+            
+            sum += arr[j];
+            
+            while (sum > target) {
+                sum -= arr[i];
+                i++;
+            }
+            
+            j++;
+        }
+        
+        if(sum == target) return {i + 1, j};
         return {-1};
     }
 };

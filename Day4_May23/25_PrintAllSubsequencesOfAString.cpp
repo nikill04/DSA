@@ -17,26 +17,51 @@ Output : "", "a", "b", "c", "ab", "ac", "bc", "abc"          */
 #include <bits/stdc++.h>
 using namespace std;
 
-void solve(string inputString, string outputString) {  //Keep in mind that don't pass by reference here.
-    if(inputString == "") {
-        cout << outputString << endl;
-        return;
+// void solve(string inputString, string outputString) {  //Keep in mind that don't pass by reference here.
+//     if(inputString == "") {
+//         cout << outputString << endl;
+//         return;
+//     }
+
+//     char ch = inputString[0];
+//     inputString.erase(0, 1);
+
+//     solve(inputString, outputString);
+//     outputString = outputString + ch;
+//     solve(inputString, outputString);
+// }
+
+// void printSubsequence(string &s) {
+//     string inputString = s;
+//     string outputString = "";
+
+//     solve(inputString, outputString);
+// }
+
+class Solution {
+  public:
+    vector<string> powerSet(string &s) {
+        // Code here
+        
+        vector<string> ans;
+        
+        helper(s, 0, ans, "");
+        
+        sort(ans.begin(), ans.end());
+        return ans;
     }
-
-    char ch = inputString[0];
-    inputString.erase(0, 1);
-
-    solve(inputString, outputString);
-    outputString = outputString + ch;
-    solve(inputString, outputString);
-}
-
-void printSubsequence(string &s) {
-    string inputString = s;
-    string outputString = "";
-
-    solve(inputString, outputString);
-}
+    
+    void helper(string & s, int remaining, vector<string> & ans, string current) {
+        if(remaining == s.size()) {
+            ans.push_back(current);
+            return;
+        }
+        
+        helper(s, remaining + 1, ans, current + s[remaining]);
+        // current += s[remaining];
+        helper(s, remaining + 1, ans, current);
+    }
+};
 
 int main() {
     string String;

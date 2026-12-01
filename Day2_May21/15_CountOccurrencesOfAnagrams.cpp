@@ -33,10 +33,11 @@ class Solution {
         
         int ans = 0;
         int count = mpp.size(); // Total no. of unique characters OR no. of keys in the map
+
         for(int i = 0; i < pat.size(); i++) {
             if(mpp.find(txt[i]) != mpp.end()) {
-                mpp.at(txt[i]) -= 1;
-                if(mpp.at(txt[i]) == 0) count--;
+                mpp[txt[i]] -= 1;
+                if(mpp[txt[i]] == 0) count--;
             }
         }
         if(count == 0) ans++;
@@ -44,17 +45,12 @@ class Solution {
         
         for(int i = pat.size(); i < txt.size(); i++) {
             if(mpp.find(txt[i]) != mpp.end()) {
-                mpp.at(txt[i]) -= 1;
-                if(mpp.at(txt[i]) == 0) count--;
-                if(mpp.find(txt[i - pat.size()]) != mpp.end()) {
-                    if(mpp.at(txt[i - pat.size()]) == 0) count++;
-                    mpp.at(txt[i - pat.size()]) += 1;
-                }
-            } else {
-                if(mpp.find(txt[i - pat.size()]) != mpp.end()) {
-                    if(mpp.at(txt[i - pat.size()]) == 0) count++;
-                    mpp.at(txt[i - pat.size()]) += 1;
-                }
+                mpp[txt[i]] -= 1;
+                if(mpp[txt[i]] == 0) count--;
+            }
+            if(mpp.find(txt[i - pat.size()]) != mpp.end()) {
+                if(mpp[txt[i - pat.size()]] == 0) count++;
+                mpp[txt[i - pat.size()]] += 1;
             }
             if(count == 0) ans++;
         }

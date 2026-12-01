@@ -26,67 +26,32 @@ Constraints:
 
 
 
-/*
-void GetStack(stack<int> &s,int to)
-{
-    if(s.empty()||to>=s.top())
-    {
-        s.push(to);
-        return;
+class Solution {
+  public:
+    void sortStack(stack<int> &st) {
+        // code here
+        
+        if(st.size() == 0) return;
+        
+        int p = st.top();
+        st.pop();
+        
+        sortStack(st);
+        
+        helper(st, p);
     }
     
-    int t=s.top();
-    s.pop();
-    GetStack(s,to);
-    s.push(t);
-    return;
-}
-void SortedStack :: sort()
-{
-   //Your code here
-   if(s.empty())
-   return;
-   
-   int to=s.top();
-   s.pop();
-   sort();
-   GetStack(s,to);
-   return;
-}
-
-class Solution {
-public:
-    void Solve(vector<int> &nums,int t)
-    {
-        if(nums.size()==0||t >= nums[nums.size()-1])
-        {
-            nums.push_back(t);
+    void helper(stack<int> & st, int n) {
+        if(st.size() == 0 || n >= st.top()) {
+            st.push(n);
             return;
         }
         
-        int to=nums[nums.size()-1];
-        nums.pop_back();
-        Solve(nums,t);
-        nums.push_back(to);
-            
-    }
-    void getSorted(vector<int> &nums)
-    {
-        if(nums.size()==0)
-            return;
+        int a = st.top();
+        st.pop();
         
-        int t=nums[nums.size()-1];
-        nums.pop_back();
-        getSorted(nums);
-        Solve(nums,t);
-        return;
-    }
-    
-    vector<int> sortArray(vector<int>& nums) {
-        if(nums.size()==0||nums.size()==1)
-            return nums;
+        helper(st, n);
         
-        getSorted(nums);
-        return nums;
+        st.push(a);
     }
-};                     */
+};

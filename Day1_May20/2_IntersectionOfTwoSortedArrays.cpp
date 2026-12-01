@@ -109,3 +109,33 @@ int main() {
     }
     return 0;
 }
+
+
+
+
+// If the returned array should only contain the unique elements
+class Solution {
+  public:
+    vector<int> intersection(vector<int>& a, vector<int>& b) {
+        // code here
+        vector<int> ans;
+        
+        int Na = a.size();
+        int Nb = b.size();
+        
+        int i = 0; 
+        int j = 0;
+        
+        for( ; i < Na && j < Nb; ) {
+            if(a[i] < b[j]) i++;
+            else if(b[j] < a[i]) j++;
+            else {
+                ans.push_back(a[i]);
+                while(i < Na && a[i] == ans.back()) i++;
+                while(j < Nb && b[j] == ans.back()) j++;
+            }
+        }
+        
+        return ans;
+    }
+};

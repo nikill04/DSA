@@ -116,4 +116,58 @@ Node* sortList(Node *head){
     delete two_head;
 
     return head;
+
+
+
+
+
+    // Node* zeroHead = NULL;
+    // Node* zeroTail = NULL;
+    // Node* oneHead = NULL; 
+    // Node* oneTail = NULL;
+    // Node* twoHead = NULL; 
+    // Node* twoTail = NULL;
+
+    // Node* temp = head;
+
+    // while(temp) {
+    //     if(temp -> data == 0) {
+    //         if(!zeroHead) {
+    //             zeroHead = temp;
+    //             zeroTail = temp;
+    //         }
+    //         else {
+    //             zeroTail -> next = temp;
+    //             zeroTail = temp;
+    //         }
+    //     }
+    //     else if(temp -> data == 1) {
+    //         if(!oneHead) {
+    //             oneHead = temp;
+    //             oneTail = temp;
+    //         }
+    //         else {
+    //             oneTail -> next = temp;
+    //             oneTail = temp;
+    //         }
+    //     }
+    //     else if(temp -> data == 2) {
+    //         if(!twoHead) {
+    //             twoHead = temp;
+    //             twoTail = temp;
+    //         }
+    //         else {
+    //             twoTail -> next = temp;
+    //             twoTail = temp;
+    //         }
+    //     }
+
+    //     temp = temp -> next;
+    // }
+
+    // zeroTail -> next = (oneHead) ? oneHead : twoHead;
+    // oneTail -> next = twoHead;
+    // twoTail -> next = NULL;
+
+    // return zeroHead;
 }

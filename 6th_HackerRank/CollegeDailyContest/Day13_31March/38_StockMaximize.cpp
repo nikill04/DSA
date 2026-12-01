@@ -90,11 +90,8 @@ long stockmax(vector<int> prices) {
     
     for(int i = 0; i < n; i++) {
         if(prices[i] <= vec[n1].first) {
-            int temp = vec[n1].first - prices[i];
-            if(temp < 0) {
-                return ans;
-            }
-            ans += temp;
+            ans += vec[n1].first - prices[i];
+            
         }
         if(i == vec[n1].second)
             n1++;
