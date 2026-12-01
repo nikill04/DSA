@@ -162,7 +162,7 @@ void explainStack() {
     st2.emplace(3);  
     st.swap(st2);  
 
-    // All push, pop and top operations will be done in constant time -> O(n)
+    // All push, pop and top operations will be done in constant time -> O(1)
 }
 
 void explainQueue() {
