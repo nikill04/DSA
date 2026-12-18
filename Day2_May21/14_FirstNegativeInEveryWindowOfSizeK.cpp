@@ -38,27 +38,97 @@ Constraints:
 
 
 
-/*
-vector<long long> printFirstNegativeInteger(long long int A[],long long int N, long long int K) {
- long long i=0;
- long long j=0;
- vector<long long> ans;
- list<long long> l;
-  while (j<N){
-    if (A[j]<0) 
-      l.push_back(A[j]);
-    if (j-i+1<K) j++;
-    else if ((j-i+1)==K)
-    {
-      if (l.size()==0)
-        ans.push_back(0);
-      else
-        ans.push_back(l.front());
-      if(A[i]<0)
-        l.pop_front();
-      i++;
-      j++;
+class Solution {
+  public:
+    vector<int> firstNegInt(vector<int>& arr, int k) {
+        
+        int n = arr.size();
+        
+        vector<int> ans(n - k + 1, 0);
+        
+        int index = 0;
+        
+        for(int i = 0; i <= n - k; i++) {
+            
+            index = max(index, i);
+            
+            while(index < i + k && arr[index] >= 0) {
+                index++;
+            }
+            
+            if(index < i + k) {
+                ans[i] = arr[index];
+            }
+        }
+        
+        return ans;
     }
-  }
-  return ans;
-}            */
+};
+
+
+
+// class Solution {
+//   public:
+//     vector<int> firstNegInt(vector<int>& arr, int k) {
+//         // code here
+//         int n = arr.size();
+        
+//         vector<int> ans(n - k + 1, 0);
+        
+//         queue<pair<int, int>> q;
+        
+//         for(int i = 0; i < n; i++) {
+//             if(arr[i] < 0) q.push({arr[i], i});
+//         }
+        
+//         if(q.empty()) return ans;
+        
+//         int element = q.front().first;
+//         int index = q.front().second;
+        
+//         for(int i = 0; i <= n - k; i++) {
+//             if(index < i) {
+//                 q.pop();
+//                 if(q.empty()) break;
+//                 element = q.front().first;
+//                 index = q.front().second;
+//             }
+            
+//             if(index - i >= k) {
+//                 ans[i] = 0;
+//             }
+//             else {
+//                 ans[i] = element;
+//             }
+//         }
+        
+//         return ans;
+//     }
+// };
+
+
+
+
+// class Solution {
+//   public:
+//     vector<int> firstNegInt(vector<int>& arr, int k) {
+//         // code here
+//         vector<int> ans;
+        
+//         int n = arr.size();
+        
+//         if(k > n) return {-1};
+        
+//         for(int i = 0; i <= n - k; i++) {
+//             for(int j = i; j < i + k; j++) {
+//                 if(arr[j] < 0) {
+//                     ans.push_back(arr[j]);
+//                     break;
+//                 }
+//             }
+//             if(ans.size() != i + 1) ans.push_back(0);
+//         }
+        
+//         return ans;
+//     }
+// };

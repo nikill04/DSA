@@ -25,24 +25,52 @@ Constraints:
 
 class Solution {
   public:
-    int maximumSumSubarray(vector<int>& arr, int k) {
+    int maxSubarraySum(vector<int>& arr, int k) {
         // code here
-        int i = 0;
-        int j = k - 1;
-        int max = INT_MIN;
+        
+        int n = arr.size();
+        
+        if(k > n) return -1;
+        
+        int maxSum = INT_MIN;
+        
         int sum = 0;
-        for( ; i <= j; i++) {
+        
+        for(int i = 0; i < k; i++) {
             sum += arr[i];
         }
-        if(max < sum) max = sum;
-        for(i = 1; i <= arr.size() - k; i++) {
-            j += 1;
-            sum = sum + arr[j] - arr[i - 1];
-            if(max < sum) max = sum;
+        maxSum = max(sum, maxSum);
+        
+        for(int i = k; i < n; i++) {
+            sum = sum - arr[i - k] + arr[i];
+            maxSum = max(sum, maxSum);
         }
-        return max;
+        
+        return maxSum;
     }
 };
+
+
+    // class Solution {
+//   public:
+//     int maximumSumSubarray(vector<int>& arr, int k) {
+//         // code here
+//         int i = 0;
+//         int j = k - 1;
+//         int max = INT_MIN;
+//         int sum = 0;
+//         for( ; i <= j; i++) {
+//             sum += arr[i];
+//         }
+//         if(max < sum) max = sum;
+//         for(i = 1; i <= arr.size() - k; i++) {
+//             j += 1;
+//             sum = sum + arr[j] - arr[i - 1];
+//             if(max < sum) max = sum;
+//         }
+//         return max;
+//     }
+// };
 
 // What we did above was sliding window i.e., O(n). Otherwise, in brute force approach for every i we do k iterations and calculate sum i.e., nested loop which is O(n^2). 
 // But here we just slided the window i.e., once calculated the sum and after that for every iteration just removed the before one and added the next one.

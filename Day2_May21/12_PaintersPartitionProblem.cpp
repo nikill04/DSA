@@ -1,5 +1,5 @@
 /*
-PAINTERS PARTITION PROBLEM: https://www.naukri.com/code360/problems/painter's-partition-problem_1089557
+PAINTERS PARTITION PROBLEM: https://www.naukri.com/code360/problems/painters-partition-problem_1089557
 
 Problem statement
 Given an array/list of length ‘n’, where the array/list represents the boards and each element of the given array/list represents the length of each board. Some ‘k’ numbers of painters are available to paint these boards. Consider that each unit of a board takes 1 unit of time to paint.
@@ -52,3 +52,48 @@ Constraints :
 1 <= arr[i] <= 10^9
 
 Time Limit: 1 sec.             */
+
+
+
+
+int helper(vector<int> & boards, long long maxBoardUnits) {
+    int painters = 1;
+    long long sum = 0;
+
+    for(long long units : boards) {
+        if(units + sum <= maxBoardUnits) {
+            sum += units;
+        } 
+        else {
+            painters++;
+            sum = units;
+        }
+    }
+
+    return painters;
+}
+
+int findLargestMinDistance(vector<int> &boards, int k)
+{
+    //    Write your code here.
+    if(k == 0 || boards.empty()) return -1;
+
+    long long start = *max_element(boards.begin(), boards.end());
+    long long end = accumulate(boards.begin(), boards.end(), 0LL);
+
+    while(start < end) {
+        long long mid = start + ((end - start) / 2);
+
+        int painters = helper(boards, mid);
+
+        if(painters > k) {
+            start = mid + 1;
+        }
+        else {
+            end = mid;
+        }
+    }
+
+    return start;
+}
+

@@ -39,21 +39,35 @@ class Solution {
   public:
     int maxSubarraySum(vector<int> &arr) {
         // Code here
-        
+
         int n = arr.size();
         
-        int result = INT_MIN;
-        int maxEnding = 0;
+        int maxSum = INT_MIN;
+        int tempSum = 0;
         
         for(int i = 0; i < n; i++) {
-            if(maxEnding < 0) 
-                maxEnding = arr[i];
-            else 
-                maxEnding += arr[i];
-                
-            result = max(result, maxEnding);
+            tempSum += arr[i];
+            
+            maxSum = max(tempSum, maxSum);
+            if(tempSum < 0) tempSum = 0;
         }
         
-        return result;
+        return maxSum;
+        
+        // int n = arr.size();
+        
+        // int result = INT_MIN;
+        // int maxEnding = 0;
+        
+        // for(int i = 0; i < n; i++) {
+        //     if(maxEnding < 0) 
+        //         maxEnding = arr[i];
+        //     else 
+        //         maxEnding += arr[i];
+                
+        //     result = max(result, maxEnding);
+        // }
+        
+        // return result;
     }
 };

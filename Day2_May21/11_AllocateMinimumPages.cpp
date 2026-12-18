@@ -27,87 +27,129 @@ Explanation: Since there is only 1 student, all books are assigned to that stude
 
 
 
+// class Solution {
+//   public:
+//     int minOfMax = INT_MAX;
+    
+//     int findPages(vector<int> &arr, int k) {
+//         // code here
+//         if(arr.empty() || k > arr.size() || k <= 0) return -1;
+//         helper(arr, k - 1, arr.size() - 1, arr[0], arr[0]);
+        
+//         return minOfMax;
+//     }
+    
+//     void helper(vector<int> & arr, int studentsLeft, int booksLeft, int sum, int currMax) {
+//         // studentsLeft doesn't mean the no. of students available to receive books, but the no. of new students who haven't received their first book yet. So, if it's '0', that means we are talking about the last student but doesn't mean all students are completed.
+//         int noOfBooks = arr.size();
+        
+//         if(booksLeft < studentsLeft || studentsLeft < 0) return; // Here see, it is '<' but not '<=' because that means we are even including the last student if we put '='. But, our case is fora, if no students are left.
+//         // if(booksLeft < studentsLeft || studentsLeft <= 0 && booksLeft > 0) return;
+//         if(studentsLeft == 0 && booksLeft == 0) { 
+//             minOfMax = min(minOfMax, currMax);
+//             return;
+//         }
+                
+//         int currBook = noOfBooks - booksLeft;
+        
+//         helper(arr, studentsLeft, booksLeft - 1, sum + arr[currBook], max(sum + arr[currBook], currMax));
+//         helper(arr, studentsLeft - 1, booksLeft - 1, arr[currBook], max(arr[currBook], currMax));
+        
+//         return;
+//     }
+// };
+
+/*
+    Why studentsLeft == 0 && booksLeft == 0?
+    if (studentsLeft == 0 && booksLeft == 0) {
+        minOfMax = min(minOfMax, currMax);
+        return;
+    }
+    This means:
+        - Exactly k students have received books.
+        - All books have been allocated.
+    It is a successfully completed allocation.
+    
+    
+    If you instead use:
+    if (studentsLeft < 0 && booksLeft == 0)
+    You would be accepting an allocation where you have used more than k students, which is incorrect, even though all books have been allocated.
+    
+    
+    
+    Why not studentsLeft < 0 && booksLeft > 0?
+    Because using extra students is invalid irrespective of whether books are remaining or not.
+    
+    Consider all these possibilities:
+    studentsLeft	booksLeft	Meaning	Decision
+     0	                2    	Current student can take remaining books	Continue
+     0	                0    	Exactly k students, all books allocated	Accept
+    -1	                2	    Extra student used	Reject
+    -1	                0	    Extra student used	Reject
+     2	                0	    Two students haven't received books	Reject
+     3	                2	    Insufficient books for remaining students	Reject   
+     
+     Notice that both cases where studentsLeft == -1 are invalid, regardless of booksLeft
+
+*/
+
+
+
+
+
 class Solution {
   public:
+    
     int findPages(vector<int> &arr, int k) {
         // code here
-        if(k > arr.size()) return -1;
-        int max = 999999999;
-        vector<int> vec;
-        possibility(arr, vec, 0, k, 0, max);
-        return max;
+        if(arr.empty() || k == 0 || k > arr.size()) return -1;
         
+        long long start = *max_element(arr.begin(), arr.end());
+        long long end = accumulate(arr.begin(), arr.end(), 0LL);
+        /* Even though end is long long, accumulate() performs the entire calculation using int(if we would have used '0' instead of '0LL') because its initial value is 0, which is an integer.
+
+           The overflow happens before the result is assigned to end.
+
+           For example:
+           long long x = 2000000000 + 2000000000;     // Overflow
+           long long y = 2000000000LL + 2000000000;   // Correct
+
+           The destination variable's data type does not determine the data type used during the calculation.
+           Similarly, 0LL tells accumulate() to perform the calculation using long long. */
+        
+        while(start < end) {
+            long long mid = start + ((end - start) / 2);
+            
+            int students = helper(arr, mid);
+            
+            if(students > k) {
+                start = mid + 1;
+            }
+            else {
+                end = mid;
+            }
+        }
+        
+        return (int)start;
     }
     
-    void possibility(vector<int> &arr, vector<int> &vec, int k1, int k, int currTotal, int &max) {
-        // currTotal is upto now how many total books were allocated.
-        // k1 => no. of students got allocation done, until now.
-        if(k - k1 > arr.size() - currTotal) return;
-        if(k1 == k) {
-            if(arr.size() == currTotal) {    // We are also checking alsp this one because, if all the students completed and some books shouldn't be left out
-                int currMax = *max_element(vec.begin(), vec.end());
-                if(max > currMax) max = currMax;
+    int helper(vector<int> & arr, long long maxPages) {
+        int students = 1;
+        long long sum = 0;
+        
+        for(int pages : arr) {
+            if(sum + pages <= maxPages) {
+                sum += pages;
+            } 
+            else {
+                students++;
+                sum = pages;
             }
-            return;
         }
-        else {
-            for(int i = currTotal; i < arr.size(); i++) {
-                int presentKTotal = 0;
-                for(int j = currTotal; j <= i; j++) {
-                    presentKTotal += arr[j];
-                }
-                vec.push_back(presentKTotal);
-                possibility(arr, vec, k1 + 1, k, i + 1, max);
-                vec.pop_back();     
-            }
-        } 
+        
+        return students;
     }
+    
 };
 
 
-
-/*
-bool isPossible(vector<int> arr, int n, int m, int mid) {
-    int studentCount = 1;
-    int pageSum = 0;
-    //cout << "checking for mid "<< mid <<endl;
-    
-    for(int i = 0; i<n; i++) {
-        if(pageSum + arr[i] <= mid) {
-            pageSum += arr[i];
-        }
-        else
-        {
-            studentCount++;
-            if(studentCount > m || arr[i] > mid ) {
-            return false;
-        }
-            pageSum = arr[i];
-        }
-        if(studentCount > m) {
-int allocateBooks(vector<int> arr, int n, int m) {
-    int s = 0;
-    int sum = 0;
-    
-    for(int i = 0; i<n; i++) {
-        sum += arr[i];
-    }
-    int e = sum;
-    int ans = -1;
-    int mid = s + (e-s)/2;
-    
-    while(s<=e)
-    {
-        if(isPossible(arr,n,m,mid)) {
-            //cout<<" Mid returned TRUE" << endl;
-            ans = mid;
-            e = mid - 1;
-        }
-        else
-        {
-            s = mid + 1;
-        }
-        mid = s + (e-s)/2;
-    }
-    return ans;
-}                          */

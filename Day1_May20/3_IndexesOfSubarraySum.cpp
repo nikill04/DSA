@@ -28,40 +28,33 @@ class Solution {
   public:
     vector<int> subarraySum(vector<int> &arr, int target) {
         // code here
-        int i = 0, j = 0, sum = 0;
-        for( ; j < arr.size(); j++) {
-            sum += arr[j];
-            while(sum > target && i <= j) {
-                sum -= arr[i];
-                i++;
-            }
-            if(sum == target) {
-                return {i + 1, j + 1};
-            }
-        }
-        return {-1};
-
-
-
-        // code here
-        int i = 0, j = 0, sum = 0;
+        vector<int> ans;
         
         int n = arr.size();
         
-        while(j < n) {
-            if(sum == target) break;
+        int sum = 0;
+        
+        int start = 0;
+        int end = 0;
+        
+        for(int i = 0; i < n; i++) {
             
-            sum += arr[j];
+            sum += arr[i];
+            end = i;
             
-            while (sum > target) {
-                sum -= arr[i];
-                i++;
+            
+            for(int j = start; sum > target && j <= i; j++) {
+                sum -= arr[j];
+                start = j + 1;
             }
             
-            j++;
+            if(sum == target && start <= end) {
+                ans.push_back(start + 1);
+                ans.push_back(end + 1);
+                return ans;
+            }
         }
         
-        if(sum == target) return {i + 1, j};
         return {-1};
     }
 };

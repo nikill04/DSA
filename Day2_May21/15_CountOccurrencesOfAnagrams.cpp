@@ -24,37 +24,39 @@ class Solution {
   public:
     int search(string &pat, string &txt) {
         // code here
-        unordered_map<char, int> mpp;
-        for(int i = 0; i < pat.size(); i++) {
-            // if(mpp.find(pat[i]) == mpp.end()) mpp.insert({pat[i], 1});
-            // else mpp.at(pat[i]) += 1;
-            mpp[pat[i]]++;
-        }
-        
         int ans = 0;
-        int count = mpp.size(); // Total no. of unique characters OR no. of keys in the map
-
-        for(int i = 0; i < pat.size(); i++) {
-            if(mpp.find(txt[i]) != mpp.end()) {
-                mpp[txt[i]] -= 1;
-                if(mpp[txt[i]] == 0) count--;
-            }
-        }
-        if(count == 0) ans++;
-
         
-        for(int i = pat.size(); i < txt.size(); i++) {
-            if(mpp.find(txt[i]) != mpp.end()) {
-                mpp[txt[i]] -= 1;
-                if(mpp[txt[i]] == 0) count--;
-            }
-            if(mpp.find(txt[i - pat.size()]) != mpp.end()) {
-                if(mpp[txt[i - pat.size()]] == 0) count++;
-                mpp[txt[i - pat.size()]] += 1;
-            }
-            if(count == 0) ans++;
+        int patSize = pat.length();
+        int txtSize = txt.length();
+        
+        if(patSize > txtSize) return ans;
+        
+        unordered_map<char, int> ump;
+        
+        for(char letter : pat) {
+            ump[letter]++;
         }
+        
+        int charCount = ump.size(); // Total no. of unique characters OR no. of keys in the map
+        
+        for(int i = 0; i < txtSize; i++) {
+            if (ump.find(txt[i]) != ump.end()) {
+                ump[txt[i]]--;
+                if(ump[txt[i]] == 0) charCount--;
+            }
+            
+            if(i >= patSize) {
+                if(ump.find(txt[i - patSize]) != ump.end()) {
+                    if(ump[txt[i - patSize]] == 0) charCount++;
+                    ump[txt[i - patSize]]++;
+                }
+            }
+            
+            if(!charCount) ans++;
+        }
+        
         return ans;
+        
     }
 };
 

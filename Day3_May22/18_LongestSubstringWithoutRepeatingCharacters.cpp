@@ -28,32 +28,66 @@ s consists of English letters, digits, symbols and spaces.                     *
 
 
 
-class Solution {
-public:
-    int lengthOfLongestSubstring(string s) {
-        int maxi = 0;
-        unordered_set<char> uset;
-        int i = 0;
-        for(int j = 0; j < s.size(); j++) {
-            if(uset.find(s[j]) != uset.end()) {
-                while(s[i] != s[j]) {
-                    uset.erase(s[i]);                    
-                    i++;
-                }
-                uset.erase(s[i]);
-                i++;
-            }
-            // while (uset.find(s[j]) != uset.end()) {
-            //     uset.erase(s[i]);
-            //     i++;
-            // }
+// class Solution {
+// public:
+//     int lengthOfLongestSubstring(string s) {
+//         int maxi = 0;
+//         unordered_set<char> uset;
+//         int i = 0;
+//         for(int j = 0; j < s.size(); j++) {
+//             if(uset.find(s[j]) != uset.end()) {
+//                 while(s[i] != s[j]) {
+//                     uset.erase(s[i]);                    
+//                     i++;
+//                 }
+//                 uset.erase(s[i]);
+//                 i++;
+//             }
+//             // while (uset.find(s[j]) != uset.end()) {
+//             //     uset.erase(s[i]);
+//             //     i++;
+//             // }
 
 
             
-            uset.insert(s[j]);
-            maxi = max(maxi, j - i + 1);
-        } 
-        return maxi;
+//             uset.insert(s[j]);
+//             maxi = max(maxi, j - i + 1);
+//         } 
+//         return maxi;
+//     }
+// };
+
+
+
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        int n = s.size();
+
+        int ans = 0;
+
+        unordered_set<char> uset;
+
+        int start = 0;
+        int curr = 0;
+
+        while(curr < n) {
+            if(uset.find(s[curr]) == uset.end()) {
+                uset.insert(s[curr]);
+                ans = max(ans, curr - start + 1);
+            }
+            else {
+                while(s[start] != s[curr]) {
+                    uset.erase(s[start]);
+                    start++;
+                }
+                start++;
+            }
+
+            curr++;
+        }
+
+        return ans;
     }
 };
 
