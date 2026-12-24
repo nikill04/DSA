@@ -43,45 +43,40 @@ struct Node
 // Should return true if tree is Sum Tree, else false
 class Solution {
   public:
-    int sum(Node* root) {
+    bool isSumTree(Node* node) {
+        // code here
+        pair<bool, int> ans = sumTreeCheck(node);
         
-        // if(root == NULL) return 0;
-        
-        // int rootSum = root -> data;
-        // int leftSum = sum(root -> left);
-        // int rightSum = sum(root -> right);
-        
-        // return rootSum + leftSum + rightSum;
+        return ans.first;
     }
     
-    pair<bool, int> sumTCheck(Node* root) {
-        if(root == NULL) return {true, 0};
-        else if(!(root -> left) && !(root -> right)) return {true, root -> data};
+    pair<bool, int> sumTreeCheck(Node* root) {
+        if(!root) return {true, 0};
+        if(!(root -> left) && !(root -> right)) return {true, root -> data};
         
-        pair<bool, int> a = sumTCheck(root -> left);
-        pair<bool, int> b = sumTCheck(root -> right);
+        pair<bool, int> leftTree = sumTreeCheck(root -> left);
+        pair<bool, int> rightTree = sumTreeCheck(root -> right);
         
-        if(a.first && b.first && a.second + b.second == root -> data) {
-            return {true, a.second + b.second + root -> data};         // For every node we are returning it with the sum of that respective node tree. so only 1 time for all the nodes, i.e., O(n) time.
-        } 
-        return {false, a.second + b.second + root -> data};
+        bool currRootCheck = false;
+        if(leftTree.first && rightTree.first) {
+            if(leftTree.second + rightTree.second == root -> data) currRootCheck = true;
+        }
+        
+        return {currRootCheck, leftTree.second + rightTree.second + root -> data};
     }
     
-    bool isSumTree(Node* root) {
-        // Your code here
-        // if(!root || (root -> left == NULL && root -> right == NULL)) return true;
+    // bool sumTreeCheck(Node* root) {
+    //     if(!root) return true;
+    //     if(!(root -> left) && !(root -> right)) return true;
         
+    //     bool leftTree = sumTreeCheck(root -> left);
+    //     bool rightTree = sumTreeCheck(root -> right);
         
-        // bool a = isSumTree(root -> left);
-        // bool b = isSumTree(root -> right);
-        // int c = sum(root -> left) + sum(root -> right);  // Here for every node we are calculating the sum of all the below nodes including itslef. So, n * n = O(n^2);
+    //     bool currRootCheck = false;
+    //     if(leftTree.first && rightTree.first) {
+    //         if(leftTree.second + rightTree.second == root -> data) currRootCheck = true;
+    //     }
         
-        // if(a && b && c == root -> data) return true;
-        // return false;
-
-
-
-        
-        return sumTCheck(root).first;
-    }
+    //     return {currRootCheck, 
+    // }
 };

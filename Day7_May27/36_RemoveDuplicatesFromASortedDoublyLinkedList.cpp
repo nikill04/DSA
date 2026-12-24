@@ -86,23 +86,42 @@ Time limit: 1 sec            */
  *
  *************************************************************************/
 
-    Node * temp = head;
+ Node * removeDuplicates(Node *head)
+{
+    // Write your code here
 
-    while(temp && temp -> next) {
-        if(temp -> data == temp -> next -> data) {
-            Node * duplicate = temp -> next;
+    if(!head || !(head -> next)) return head;
 
-            temp -> next = duplicate -> next;
-            if(duplicate -> next) {
-                duplicate -> next -> prev = temp;
-            }
+    Node* traverse = head;
 
-            delete duplicate;
-        }
-        else {
-            temp = temp -> next;
-        }
+    while(traverse && traverse -> data == head -> data) {
+        traverse = traverse -> next;
     }
 
+    Node* removedHead = removeDuplicates(traverse);
+    head -> next = removedHead;
+    if(removedHead) removedHead -> prev = head;
+
     return head;
+}
+
+    // Node * temp = head;
+
+    // while(temp && temp -> next) {
+    //     if(temp -> data == temp -> next -> data) {
+    //         Node * duplicate = temp -> next;
+
+    //         temp -> next = duplicate -> next;
+    //         if(duplicate -> next) {
+    //             duplicate -> next -> prev = temp;
+    //         }
+
+    //         delete duplicate;
+    //     }
+    //     else {
+    //         temp = temp -> next;
+    //     }
+    // }
+
+    // return head;
 

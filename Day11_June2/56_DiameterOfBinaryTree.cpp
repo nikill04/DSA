@@ -43,36 +43,20 @@ The number of nodes in the tree is in the range [1, 104].
  */
 class Solution {
 public:
-    // int height(TreeNode* root) {
-    //     if(root == NULL) return -1;
-    //     int h1 = height(root -> left);
-    //     int h2 = height(root -> right);
-    //     return max(h1, h2) + 1;
-    // }
+    int diameterOfBinaryTree(TreeNode* root) {
+        pair<int, int> finalDiameter = diameter(root);
 
-    pair<int, int> diameter(TreeNode* root) {
-        if(root == NULL) {
-            return {0, -1};  // Here, if node is NULL, then it's height is -1 which is okay and correct. And also when a node is NULL, it's diameter is 0 but not -1 and also you can think like, diameter of a leaf node alone is 1.
-        }
-        // There are three possibilities of diameter, it can either be in left subtree, right subtree or it passes throught the root node(in this last case, deepest left node to deepest right node via root.)
-        pair<int, int> a = diameter(root -> left);
-        pair<int, int> b = diameter(root -> right);
-        int c = (a.second + 1) + (b.second + 1);
-
-        return {max(a.first, max(b.first, c)), max(a.second, b.second) + 1}; 
+        return finalDiameter.first;
     }
 
-    int diameterOfBinaryTree(TreeNode* root) {
-        // if(root == NULL) return -1;
+    pair<int, int> diameter(TreeNode* root) {
+        if(!root) return {0, -1};
 
-        // int a = diameterOfBinaryTree(root -> left);
-        // int b = diameterOfBinaryTree(root -> right);
-        // int c = height(root -> left) + height(root -> right) + 1;  // Here we are calculating height for every node, traversing all the below nodes to find it's height. Therefore O(n^2) time complexity.
+        pair<int, int> leftTree = diameter(root -> left);
+        pair<int, int> rightTree = diameter(root -> right);
 
-        // return max(max(a, b), c) + 1;
+        int diameterViaRoot = leftTree.second + rightTree.second + 2;
 
-        pair<int, int> p = diameter(root);
-
-        return p.first;
+        return {max(leftTree.first, max(rightTree.first, diameterViaRoot)), max(leftTree.second, rightTree.second) + 1};
     }
 };

@@ -41,33 +41,84 @@ Follow-up: Can you solve the problem in O(1) extra memory space?             */
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
+
+
+
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
 class Solution {
 public:
     ListNode* reverseKGroup(ListNode* head, int k) {
-        if(head == NULL) return NULL;
 
-        ListNode* temp = head;
-        int count = 0;
-        while(temp != NULL && count < k) {
-            temp = temp -> next;
-            count++;
-        }
-        // If less than k nodes, return.
-        if(count < k) return head;
+        if(!head || k <= 1) return head;
 
-        ListNode* prev = NULL;
-        ListNode* curr = head;
-        ListNode* next = NULL;
-        int a = k;
-
-        while(curr != NULL && a--) {
-            next = curr -> next;
-            curr -> next = prev;
-            prev = curr;
-            curr = next;
+        ListNode* traverse = head;
+        
+        int noOfNodes = 0;
+        while (traverse && noOfNodes < k) {
+            traverse = traverse -> next;
+            noOfNodes++;
         }
 
-        head -> next = reverseKGroup(curr, k);
-        return prev;
+        if(noOfNodes < k) return head;
+
+        ListNode* reversedHeadCurr = reversed(head, noOfNodes);
+        ListNode* reversedHeadRemaining = reverseKGroup(traverse, k);
+
+        head -> next = reversedHeadRemaining;
+
+        return reversedHeadCurr;
+    }   
+
+    ListNode* reversed(ListNode* head, int k) {
+        if(k == 1 || !head || !(head -> next)) return head;
+
+        ListNode* reversedHead = reversed(head -> next, --k);
+        head -> next -> next = head;
+        head -> next = NULL;
+
+        return reversedHead;
     }
 };
+
+
+
+
+// class Solution {
+// public:
+//     ListNode* reverseKGroup(ListNode* head, int k) {
+//         if(head == NULL) return NULL;
+
+//         ListNode* temp = head;
+//         int count = 0;
+//         while(temp != NULL && count < k) {
+//             temp = temp -> next;
+//             count++;
+//         }
+//         // If less than k nodes, return.
+//         if(count < k) return head;
+
+//         ListNode* prev = NULL;
+//         ListNode* curr = head;
+//         ListNode* next = NULL;
+//         int a = k;
+
+//         while(curr != NULL && a--) {
+//             next = curr -> next;
+//             curr -> next = prev;
+//             prev = curr;
+//             curr = next;
+//         }
+
+//         head -> next = reverseKGroup(curr, k);
+//         return prev;
+//     }
+// };

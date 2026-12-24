@@ -44,7 +44,8 @@ public:
     bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
         if(source == destination) return true;
 
-        unordered_map<int, vector<int>> graph;
+        // unordered_map<int, vector<int>> graph;
+        vector<vector<int>> graph(n);
 
         for(int i = 0; i < edges.size(); i++) {
             int a = edges[i][0];

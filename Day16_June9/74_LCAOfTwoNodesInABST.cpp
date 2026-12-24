@@ -69,14 +69,18 @@ Time Limit: 1sec                                     */
 ************************************************************/
 
 TreeNode *LCAinaBST(TreeNode *root, TreeNode *P, TreeNode *Q)
-{
-    if(root == NULL) return NULL;
+{   
     // Write your code here.
+
+    if(!root) return NULL;
+    
     if(root -> data > P -> data && root -> data > Q -> data) { // Here you should not mention, ">=", but only ">".
         return LCAinaBST(root -> left, P, Q);
-    } else if(root -> data < P -> data && root -> data < Q -> data) {
+    }
+    else if(root -> data < P -> data && root -> data < Q -> data) {
         return LCAinaBST(root -> right, P, Q);
-    } else {// i.e., one is in left of root and another one is in right of root
+    } 
+    else {// i.e., one is in left of root and another one is in right of root
         return root;
     }
     // HERE, time - O(n), space - O(h) (h is height of the tree) as recurssion internally uses stack.
@@ -84,3 +88,20 @@ TreeNode *LCAinaBST(TreeNode *root, TreeNode *P, TreeNode *Q)
 
     // OR you, can either do the above by even, iterative method. Where time - O(n), space - O(1).
 }
+
+
+// TreeNode *LCAinaBST(TreeNode *root, TreeNode *P, TreeNode *Q)
+// {   
+//     // Write your code here.
+
+//     if (!root) return root;
+
+//     if (root == P || root == Q) return root;
+
+//     TreeNode* leftLCA = LCAinaBST(root->left, P, Q);
+//     TreeNode* rightLCA = LCAinaBST(root->right, P, Q);
+
+//     if (leftLCA && rightLCA) return root;
+
+//     return (leftLCA) ? leftLCA : rightLCA;
+// }

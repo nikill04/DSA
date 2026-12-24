@@ -73,18 +73,28 @@ Sample output 2:
 
 *************************************************************/
 
-int helperInorder(BinaryTreeNode<int>* root, int k, int & count) {
-    if(root == NULL) return -1;
+// int helperInorder(BinaryTreeNode<int>* root, int k, int & count) {
+//     if(root == NULL) return -1;
 
-    int left = helperInorder(root -> left, k, count);
-    if(left != -1) return left;
+//     int left = helperInorder(root -> left, k, count);
+//     if(left != -1) return left;
+//     count++;
+//     if(count == k) return root -> data;
+    
+//     int right = helperInorder(root -> right, k, count);
+//     return right;
+// }
+
+BinaryTreeNode<int>* helperInorder(BinaryTreeNode<int>* root, int k, int & count) {
+    if(!root) return root;
+
+    BinaryTreeNode<int>* left = helperInorder(root -> left, k, count);
+    if(left) return left;
 
     count++;
-    if(count == k) return root -> data;
+    if(count == k) return root;
     
-    int right = helperInorder(root -> right, k, count);
-
-    
+    BinaryTreeNode<int>* right = helperInorder(root -> right, k, count);
     return right;
 }
 
@@ -95,5 +105,43 @@ int kthSmallest(BinaryTreeNode<int>* root, int k) {
 
     // OR, to reduce space complexity
     int count = 0;
-    return helperInorder(root, k, count);
+    BinaryTreeNode<int>* ans = helperInorder(root, k, count);
+    return ans ? ans -> data : -1;
 }
+
+
+/*
+Step 1: Base case:
+    if(!root) return root;
+
+    If the current node is NULL, return NULL.
+    Here, returning NULL essentially means the kth smallest node has not been found in this subtree.
+
+
+Step 2: Explore the left subtree:
+    BinaryTreeNode<int>* left = helperInorder(root -> left, k, count);
+    if(left) return left;
+
+    First, we recursively traverse the left subtree.
+    There are two possible outcomes:
+        - left == NULL: We haven't found the kth smallest node. Continue traversing.
+        - left != NULL: We have already found the kth smallest node somewhere in the left subtree. Immediately return that node.
+    This is the most important part of the code. If the answer has already been found, why should we continue visiting other nodes?
+
+
+Step 3: Visit the current node
+    count++;
+    if(count == k) return root;
+
+    After completing the left subtree without finding the answer, we visit the current node.
+    We increment count because we have encountered the next smallest element.
+    If count == k, the current node itself is our answer.
+
+
+Step 4: Explore the right subtree
+    BinaryTreeNode<int>* right = helperInorder(root -> right, k, count);
+    return right;
+
+    If neither the left subtree nor the current node contains the answer, we search the right subtree.
+    Whatever the right subtree returns, we simply return it to our caller.
+    We don't need an additional if(right) condition because there is nothing else left to do in this function.       */

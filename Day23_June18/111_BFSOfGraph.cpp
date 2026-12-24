@@ -37,57 +37,57 @@ class Solution {
         // code here
         
         // Given adjacency list
-        if(adj.size() == 0) return {};
+        // if(adj.size() == 0) return {};
         
-        int n = adj.size();
+        // int n = adj.size();
         
-        queue<int> q;
-        q.push(0);
+        // queue<int> q;
+        // q.push(0);
         
-        set<int> traversed;
+        // set<int> traversed;
         
-        vector<int> graph;
+        // vector<int> graph;
         
-        while(!q.empty()) { 
-            if(traversed.find(q.front()) == traversed.end()) {
-                for(int i = 0; i < adj[q.front()].size(); i++) {
-                    q.push(adj[q.front()][i]);
-                }
-                traversed.insert(q.front());
-                graph.push_back(q.front());
-            } 
-            q.pop();
-        }
+        // while(!q.empty()) { 
+        //     if(traversed.find(q.front()) == traversed.end()) {
+        //         for(int i = 0; i < adj[q.front()].size(); i++) {
+        //             q.push(adj[q.front()][i]);
+        //         }
+        //         traversed.insert(q.front());
+        //         graph.push_back(q.front());
+        //     } 
+        //     q.pop();
+        // }
         
-        return graph;
+        // return graph;
         
         
         
         
         // Much Optimised approach.
-        // if(adj.size() == 0) return {};
+        if(adj.size() == 0) return {};
         
-        // queue<int> q;
-        // vector<int> graph;
-        // vector<int> traversed(adj.size(), 0);
+        queue<int> q;
+        vector<int> graph;
+        vector<int> traversed(adj.size(), 0);
         
-        // q.push(0); 
-        // while(!q.empty()) {
-        //     int u = q.front();
+        q.push(0); 
+        while(!q.empty()) {
+            int u = q.front();
 
-        //     graph.push_back(u);
-        //     traversed[u] = 1;
-        //     q.pop();
+            graph.push_back(u);
+            traversed[u] = 1;
+            q.pop();
             
-        //     for(auto num : adj[u]) {
-        //         if(traversed[num] != 1) {
-        //             q.push(num);
-        //             traversed[num] = 1;
-        //         }
-        //     }
-        // }
+            for(auto num : adj[u]) {
+                if(traversed[num] != 1) {
+                    q.push(num);
+                    traversed[num] = 1;
+                }
+            }
+        }
         
-        // return graph;
+        return graph;
         
     }
 };

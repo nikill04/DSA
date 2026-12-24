@@ -1,181 +1,195 @@
-# Amazon UTA Round 1: 3-Day Re-learning Plan
-**Thu Dec 18 → Sat Dec 20, interview Sun Dec 21**
+# Amazon SDE-1 Onsite: DSA Plan
+**Interview: Mon Dec 22 (4 rounds, same day) · DSA prep: Fri Dec 19 → Sun Dec 21**
 
-> Treat every question as if you're solving it for the first time. Almost every question below is **your own file** in this folder. Each file has the problem statement + link at the top and your solution + notes below.
-> 🆕 = not in your folder (link given). 🔥 = asked in real Amazon interviews in 2025–26.
-> ⭐ **Core** = must do, in this order. ➕ **Bonus** = only if you're ahead of schedule. **Never** skip core for bonus.
-> Total: **51 core problems** (45 from your folder + 6 new). The ➕ lists are optional.
+## Why DSA matters even more now
+| Round | What it tests | DSA impact |
+|---|---|---|
+| Interview 1 (60 min) | Coding: Data Structures & Algorithms | Pure DSA, 1–2 problems |
+| Interview 2 (60 min) | Coding: *Logical and maintainable* | DSA problem, **graded on clean, modular code** (see "Maintainable code rules" below) |
+| Interview 3 HM (60 min) | Coding: Problem Solving | DSA problem, often wrapped in a real-world story |
+| Bar Raiser (60 min) | Leadership Principles | Sometimes a coding problem at the end |
 
----
+→ Expect **3–5 DSA problems in one day.** Breadth + clean code + stamina.
 
-## How to solve EVERY core problem (the re-learning loop, ~25–35 min each)
-
-1. **Open your file. Read ONLY the problem statement at the top.** Scroll no further.
-2. **10 min, paper only:** write the brute force + your best idea + its complexity.
-3. **Got an idea?** → write the code **on paper or in plain Notepad** (no autocomplete). Dry-run one example by hand.
-   **No idea after 10 min?** → read your own solution + your notes in the file. Understand *why* it works. **Close the file**, then write it again from memory.
-4. **Verify:** type it into the judge link at the top of your file (LeetCode / GFG / Code360) and submit.
-5. **Pattern diary:** write ONE line in a notebook: *"Problem → pattern → key trick"*. This notebook is what you read on interview morning.
-
-⚡ **Quick** = you already revised it this week (Day1/Day2 folders). Just rewrite it from memory in ≤10 min and move on.
-⏱ **Stuck rule:** 35 min max on any problem. Then read the solution, understand it, rewrite it, and move on.
+> Almost every question below is **your own file** in this folder: the problem statement + link are at the top, your solution + notes below.
+> 🆕 = not in your folder (link given) · 🔥 = asked in real Amazon interviews in 2025–26
+> ⭐ **Core** = must do, in order · ➕ **Bonus** = only if you're ahead of schedule. **Never** skip core for bonus.
+> **Remaining: 36 core problems** (Dec 19: 19 · Dec 20: 15 · Dec 21: 2 + mock)
 
 ---
 
-## 📅 DAY 1 · Thu Dec 18 (today)
-**Arrays → Binary Search → Sliding Window → Stack** · ~6 hrs
+## The re-learning loop: use it for EVERY core problem (~25–35 min)
+1. Open your file. **Read ONLY the problem statement** at the top.
+2. **10 min, on paper:** brute force → better idea → complexity.
+3. **Got it?** → write the code on paper / plain Notepad (no autocomplete) → dry-run one example by hand.
+   **No idea after 10 min?** → read your solution + notes, understand *why*, **close the file**, then rewrite it from memory.
+4. **Verify:** type it into the judge link at the top of your file and submit.
+5. **Pattern diary** (notebook): one line, *"Problem → pattern → key trick"*. Mark ✗ if you needed the solution.
 
-### Block A · Arrays & Kadane (40 min)
-| # | Open this file | Mode | Key idea (check AFTER you try) |
-|---|---|---|---|
-| 1 | [Day1_May20/5_MaximumSubarray.cpp](Day1_May20/5_MaximumSubarray.cpp) 🔥 | ⚡ | `cur = max(a[i], cur + a[i])`, `best = max(best, cur)`. **Follow-up:** return the start/end indices (track `tempStart` when `cur` restarts). |
-| 2 | 🆕 [LC 918 · Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) 🔥 | ⭐ | `max(maxKadane, total − minKadane)`. If all numbers are negative, return `maxKadane`. *(Asked as a "Kadane variation" in 2026.)* |
-| 3 | [Day1_May20/3_IndexesOfSubarraySum.cpp](Day1_May20/3_IndexesOfSubarraySum.cpp) | ⚡ | Positives only → variable window: expand right, shrink left while `sum > target`. |
-| 4 | 🆕 [LC 560 · Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | ⭐ | **With negatives the window breaks** → prefix sum + hashmap: `count += freq[pre − k]`, start with `freq[0] = 1`. |
-
-### Block B · Binary Search (1 hr 15 min)
-| # | Open this file | Mode | Key idea |
-|---|---|---|---|
-| 5 | [Day1_May20/8_FindFirstAndLastPositionOfElementInSortedArray.cpp](Day1_May20/8_FindFirstAndLastPositionOfElementInSortedArray.cpp) | ⚡ | Basic template. On a match, save the answer and keep going left (first) / right (last). `mid = lo + (hi − lo) / 2`. |
-| 6 | [Day2_May21/10_SearchInRotatedSortedArray.cpp](Day2_May21/10_SearchInRotatedSortedArray.cpp) 🔥 | ⭐ | One half is **always sorted**. Check whether the target lies in the sorted half; otherwise go to the other half. |
-| 7 | [Day1_May20/6_FindPeakElement.cpp](Day1_May20/6_FindPeakElement.cpp) 🔥 | ⭐ | `a[mid] < a[mid+1]` → the peak is on the right (`lo = mid+1`), else `hi = mid`. |
-| 8 | [Day2_May21/11_AllocateMinimumPages.cpp](Day2_May21/11_AllocateMinimumPages.cpp) 🔥 | ⭐ | **Binary search on the answer.** Range `[max(arr), sum(arr)]`. A greedy `isPossible(limit)` counts students. Minimise. |
-| 9 | [6th_HackerRank/CollegeDailyContest/Day8_13thMarch/24_KokoEatingBananas.cpp](6th_HackerRank/CollegeDailyContest/Day8_13thMarch/24_KokoEatingBananas.cpp) | ⭐ | Same template, solve it alone. Speed in `[1, max]`. Hours = Σ `(p + s − 1) / s`. Use `long long`. |
-
-➕ [Day2_May21/12_PaintersPartitionProblem.cpp](Day2_May21/12_PaintersPartitionProblem.cpp) · [Day1_May20/7_PeakIndexInAMountainArray.cpp](Day1_May20/7_PeakIndexInAMountainArray.cpp) · 🆕🔥 [Aggressive Cows (GFG)](https://www.geeksforgeeks.org/problems/aggressive-cows/1) · 🆕🔥 [LC 540 Single Element in a Sorted Array](https://leetcode.com/problems/single-element-in-a-sorted-array/)
-
-### Block C · Sliding Window (1 hr 15 min)
-| # | Open this file | Mode | Key idea |
-|---|---|---|---|
-| 10 | [Day2_May21/13_MaxSumSubarrayOfSizeK.cpp](Day2_May21/13_MaxSumSubarrayOfSizeK.cpp) | ⚡ | **Fixed window template:** add right; when size == k, record the answer and remove left. |
-| 11 | [Day3_May22/18_LongestSubstringWithoutRepeatingCharacters.cpp](Day3_May22/18_LongestSubstringWithoutRepeatingCharacters.cpp) | ⭐ | **Variable window template.** Store each char's last index; on a repeat, `left = max(left, last[c] + 1)`. |
-| 12 | [Day3_May22/17_LongestSubstringWithKUniques.cpp](Day3_May22/17_LongestSubstringWithKUniques.cpp) | ⭐ | Map of counts. Shrink while `map.size() > k`; update the answer when `== k`. Return −1 if it never happens. |
-| 13 | [Day3_May22/16_SlidingWindowMaximum.cpp](Day3_May22/16_SlidingWindowMaximum.cpp) | ⭐ | Deque of **indices**, values decreasing. Pop the front if it's out of the window; pop the back while it's ≤ the current value. |
-
-➕ [Day2_May21/14_FirstNegativeInEveryWindowOfSizeK.cpp](Day2_May21/14_FirstNegativeInEveryWindowOfSizeK.cpp) · [Day2_May21/15_CountOccurrencesOfAnagrams.cpp](Day2_May21/15_CountOccurrencesOfAnagrams.cpp)
-
-### Block D · Stack / Monotonic Stack (2 hrs)
-| # | Open this file | Mode | Key idea |
-|---|---|---|---|
-| 14 | [Day8_May28/43_NextGreaterElement.cpp](Day8_May28/43_NextGreaterElement.cpp) | ⭐ | **The template for the whole family.** Go right → left; pop while `top ≤ cur`; answer = top or −1; push cur. |
-| 15 | [Day9_May29/46_StockSpanProblem.cpp](Day9_May29/46_StockSpanProblem.cpp) | ⭐ | Previous greater **index**; span = `i − prevGreaterIdx`. |
-| 16 | [Day9_May29/47_HistogramMaxRectangularArea.cpp](Day9_May29/47_HistogramMaxRectangularArea.cpp) 🔥 | ⭐ | For each bar: width = `NSR[i] − NSL[i] − 1` (defaults `n` and `−1`); area = `h × width`. |
-| 17 | [Day9_May29/48_MaximalRectangle.cpp](Day9_May29/48_MaximalRectangle.cpp) 🔥 | ⭐ | Build `heights[]` row by row (`'1'` → +1, `'0'` → 0) and run #16 on every row. *(Asked Oct 2026, SDE Intern.)* |
-| 18 | 🆕 [LC 394 · Decode String](https://leetcode.com/problems/decode-string/) 🔥 | ⭐ | Two stacks (counts, strings). On `[` push the current string + number and reset; on `]` pop and repeat. |
-
-➕ [Day8_May28/44_PreviousGreaterElement.cpp](Day8_May28/44_PreviousGreaterElement.cpp) · [Day8_May28/45_NextSmallerElement.cpp](Day8_May28/45_NextSmallerElement.cpp) · [Day8_May28/45_SmallerOnLeft.cpp](Day8_May28/45_SmallerOnLeft.cpp) *(read-only: same template)* · [6th_HackerRank/CollegeDailyContest/Day4_9thMarch/11_AsteroidCollision.cpp](6th_HackerRank/CollegeDailyContest/Day4_9thMarch/11_AsteroidCollision.cpp) · [Day9_May29/49_SpecialStack.cpp](Day9_May29/49_SpecialStack.cpp) · [Day10_May30/51_TrappingRainWater.cpp](Day10_May30/51_TrappingRainWater.cpp)
-
-> If today runs out: move any unfinished Day 1 core to the start of Day 2 and skip Day 2's ➕ items.
+⏱ **Stuck rule:** 35 min max on any problem. Then read, understand, rewrite, move on.
+🔁 **Warm-up recall:** start every day by re-solving 2 problems from the previous day **without looking** (listed at the top of each day). This is what makes re-learning stick.
 
 ---
 
-## 📅 DAY 2 · Fri Dec 19
-**Linked List → Recursion → Trees → BST → Heap** · ~9 hrs (with breaks)
+## ✅ DAY 1 · Thu Dec 18 · DONE (Arrays → Binary Search → Sliding Window → Stack)
+| # | File | Key idea |
+|---|---|---|
+| 1 | [Day1_May20/5_MaximumSubarray.cpp](Day1_May20/5_MaximumSubarray.cpp) 🔥 | Kadane: `cur = max(a[i], cur + a[i])`; track indices with `tempStart`. |
+| 2 | 🆕 [LC 918 Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) 🔥 | `max(maxKadane, total − minKadane)`; all negative → `maxKadane`. |
+| 3 | [Day1_May20/3_IndexesOfSubarraySum.cpp](Day1_May20/3_IndexesOfSubarraySum.cpp) | Positives only → variable window. |
+| 4 | 🆕 [LC 560 Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | Negatives → prefix sum + hashmap, `freq[0] = 1`. |
+| 5 | [Day1_May20/8_FindFirstAndLastPositionOfElementInSortedArray.cpp](Day1_May20/8_FindFirstAndLastPositionOfElementInSortedArray.cpp) | On a match, save it and keep searching left/right. |
+| 6 | [Day2_May21/10_SearchInRotatedSortedArray.cpp](Day2_May21/10_SearchInRotatedSortedArray.cpp) 🔥 | One half is always sorted. |
+| 7 | [Day1_May20/6_FindPeakElement.cpp](Day1_May20/6_FindPeakElement.cpp) 🔥 | `a[mid] < a[mid+1]` → go right. |
+| 8 | [Day2_May21/11_AllocateMinimumPages.cpp](Day2_May21/11_AllocateMinimumPages.cpp) 🔥 | Binary search on the answer + greedy `isPossible`. |
+| 9 | [6th_HackerRank/CollegeDailyContest/Day8_13thMarch/24_KokoEatingBananas.cpp](6th_HackerRank/CollegeDailyContest/Day8_13thMarch/24_KokoEatingBananas.cpp) | Same template; `ceil = (p + s − 1) / s`. |
+| 10 | [Day2_May21/13_MaxSumSubarrayOfSizeK.cpp](Day2_May21/13_MaxSumSubarrayOfSizeK.cpp) | Fixed window template. |
+| 11 | [Day3_May22/18_LongestSubstringWithoutRepeatingCharacters.cpp](Day3_May22/18_LongestSubstringWithoutRepeatingCharacters.cpp) | Variable window; `left = max(left, last[c] + 1)`. |
+| 12 | [Day3_May22/17_LongestSubstringWithKUniques.cpp](Day3_May22/17_LongestSubstringWithKUniques.cpp) | Shrink while `map.size() > k`. |
+| 13 | [Day3_May22/16_SlidingWindowMaximum.cpp](Day3_May22/16_SlidingWindowMaximum.cpp) | Deque of indices, decreasing values. |
+| 14 | [Day8_May28/43_NextGreaterElement.cpp](Day8_May28/43_NextGreaterElement.cpp) | Right → left, pop while `top ≤ cur`. |
+| 15 | [Day9_May29/46_StockSpanProblem.cpp](Day9_May29/46_StockSpanProblem.cpp) | `i − prevGreaterIdx`. |
+| 16 | [Day9_May29/47_HistogramMaxRectangularArea.cpp](Day9_May29/47_HistogramMaxRectangularArea.cpp) 🔥 | `h × (NSR − NSL − 1)`. |
+| 17 | [Day9_May29/48_MaximalRectangle.cpp](Day9_May29/48_MaximalRectangle.cpp) 🔥 | Row-by-row heights + #16. |
+| 18 | 🆕 [LC 394 Decode String](https://leetcode.com/problems/decode-string/) 🔥 | Two stacks: counts + strings. |
+
+---
+
+## 📅 DAY 2 · Fri Dec 19 (today)
+**Linked List → Recursion → Trees → BST → Heap** · ~9 hrs with breaks
+
+🔁 **Warm-up recall (20 min, no peeking):** ☐ #6 Search in Rotated Sorted Array · ☐ #17 Maximal Rectangle
 
 ### Block A · Linked List (1 hr 30 min)
-| # | Open this file | Mode | Key idea |
+| # | Open this file | ☐ | Key idea (check AFTER you try) |
 |---|---|---|---|
-| 19 | [Day6_May26/32_ReverseLinkedList.cpp](Day6_May26/32_ReverseLinkedList.cpp) | ⭐ | Iterative: `prev, curr, next`. **Also do the recursive one:** `rest = rev(head->next); head->next->next = head; head->next = NULL`. |
-| 20 | [Day6_May26/35_DetectAndRemoveLoop.cpp](Day6_May26/35_DetectAndRemoveLoop.cpp) 🔥 | ⭐ | Floyd slow/fast. After they meet, move one pointer to head; step both by 1 → they meet at the loop start. Break the link before it. **Edge case: the loop starts at head.** *(Asked 2025 intern round.)* |
-| 21 | [Day7_May27/38_PalindromeLinkedList.cpp](Day7_May27/38_PalindromeLinkedList.cpp) | ⭐ | Middle (slow/fast) + reverse the 2nd half + compare. Combines 3 basic skills. |
-| 22 | [Day6_May26/33_ReverseNodesInKGroups.cpp](Day6_May26/33_ReverseNodesInKGroups.cpp) | ⭐ | Check that k nodes exist; reverse k; `head->next = solve(rest)`. Fewer than k nodes → leave them as they are. |
+| 19 | [Day6_May26/32_ReverseLinkedList.cpp](Day6_May26/32_ReverseLinkedList.cpp) | ☐ | Iterative `prev, curr, next`. **Also do the recursive one:** `rest = rev(head->next); head->next->next = head; head->next = NULL`. |
+| 20 | [Day6_May26/35_DetectAndRemoveLoop.cpp](Day6_May26/35_DetectAndRemoveLoop.cpp) 🔥 | ☐ | Floyd slow/fast. After they meet, move one pointer to head; step both by 1 → they meet at the loop start; break the link before it. **Edge case: the loop starts at head.** |
+| 21 | [Day7_May27/38_PalindromeLinkedList.cpp](Day7_May27/38_PalindromeLinkedList.cpp) | ☐ | Middle (slow/fast) + reverse the 2nd half + compare. Three basic skills in one. |
+| 22 | [Day6_May26/33_ReverseNodesInKGroups.cpp](Day6_May26/33_ReverseNodesInKGroups.cpp) | ☐ | Check that k nodes exist → reverse k → `head->next = solve(rest)`. Fewer than k → leave them as they are. |
 
 ➕ [Day6_May26/34_MiddleOfLinkedList.cpp](Day6_May26/34_MiddleOfLinkedList.cpp) · [Day8_May28/40_MergeSortLinkedList.cpp](Day8_May28/40_MergeSortLinkedList.cpp) · [Day7_May27/39_AddNumberLinkedLists.cpp](Day7_May27/39_AddNumberLinkedLists.cpp) · [Day8_May28/41_RemoveDuplicatesFromSortedListII.cpp](Day8_May28/41_RemoveDuplicatesFromSortedListII.cpp) · 🆕🔥 [LC 1171 Remove Zero Sum Consecutive Nodes](https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/)
 
-### Block B · Recursion bridge (20 min): this is the root of trees, DFS and DP
-| # | Open this file | Mode | Key idea |
+### Block B · Recursion bridge (20 min): the root of trees, DFS and DP
+| # | Open this file | ☐ | Key idea |
 |---|---|---|---|
-| 23 | [Day4_May23/26_Subsets.cpp](Day4_May23/26_Subsets.cpp) | ⭐ | **Take / not-take** at each index; base case `i == n` → push the subset. O(2ⁿ). Same idea as knapsack tomorrow. |
+| 23 | [Day4_May23/26_Subsets.cpp](Day4_May23/26_Subsets.cpp) | ☐ | **Take / not-take** at each index; `i == n` → push the subset. O(2ⁿ). The same idea returns in knapsack tomorrow. |
 
 ➕ [Day4_May23/30_GenerateAllParanthesesII.cpp](Day4_May23/30_GenerateAllParanthesesII.cpp) · [2nd_folder/7_WordSearch.cpp](2nd_folder/7_WordSearch.cpp)
 
 ### Block C · Binary Trees (3 hrs): Amazon's favourite topic
-| # | Open this file | Mode | Key idea |
+| # | Open this file | ☐ | Key idea |
 |---|---|---|---|
-| 24 | [Day3_May22/19_MaximumDepthOfBinaryTree.cpp](Day3_May22/19_MaximumDepthOfBinaryTree.cpp) | ⭐ (10 min) | `1 + max(depth(L), depth(R))`. Warm-up for tree recursion. |
-| 25 | [Day11_June2/54_BinaryTreeLevelOrderTraversal#.cpp](Day11_June2/54_BinaryTreeLevelOrderTraversal%23.cpp) | ⭐ | **BFS template:** queue; `int sz = q.size()` → process exactly one level. |
-| 26 | [4thFolder_LeetCodeDailyQuestions/Medium/14_MaximumLevelSumOfABinaryTree.cpp](4thFolder_LeetCodeDailyQuestions/Medium/14_MaximumLevelSumOfABinaryTree.cpp) 🔥 | ⭐ | #25 + sum per level; keep the smallest level with the max sum. *(Asked UTA SDE-1 2025.)* |
-| 27 | [Day12_June3/60_ZigZagTreeTraversal.cpp](Day12_June3/60_ZigZagTreeTraversal.cpp) | ⭐ | Level order + a `leftToRight` flag; reverse alternate levels (or fill from the back). |
-| 28 | [Day11_June2/56_DiameterOfBinaryTree.cpp](Day11_June2/56_DiameterOfBinaryTree.cpp) | ⭐ | **"Return height, update a global answer" pattern:** `dia = max(dia, lh + rh)`. O(n), not O(n²). |
-| 29 | [Day14_June5/67_LowestCommonAncestorInBinaryTree.cpp](Day14_June5/67_LowestCommonAncestorInBinaryTree.cpp) 🔥 | ⭐ | `if (!root \|\| root == a \|\| root == b) return root;` Both sides non-null → root; else the non-null side. |
-| 30 | 🆕 [Min Distance Between Two Nodes (GFG)](https://www.geeksforgeeks.org/problems/min-distance-between-two-given-nodes-of-a-binary-tree/1) 🔥 | ⭐ | Direct follow-up to #29: `dist(LCA, a) + dist(LCA, b)`. *(Asked UTA SDE-1 2025.)* |
-| 31 | [Day15_June6/70_MaximumSumOfNon-AdjacentNodes.cpp](Day15_June6/70_MaximumSumOfNon-AdjacentNodes.cpp) 🔥 | ⭐ | **Tree DP:** return `{take, skip}`; `take = val + L.skip + R.skip`; `skip = max(L) + max(R)`. |
+| 24 | [Day3_May22/19_MaximumDepthOfBinaryTree.cpp](Day3_May22/19_MaximumDepthOfBinaryTree.cpp) | ☐ | `1 + max(depth(L), depth(R))`. 10-min warm-up. |
+| 25 | [Day11_June2/54_BinaryTreeLevelOrderTraversal#.cpp](Day11_June2/54_BinaryTreeLevelOrderTraversal%23.cpp) | ☐ | **BFS template:** queue; `int sz = q.size()` → process exactly one level. |
+| 26 | [4thFolder_LeetCodeDailyQuestions/Medium/14_MaximumLevelSumOfABinaryTree.cpp](4thFolder_LeetCodeDailyQuestions/Medium/14_MaximumLevelSumOfABinaryTree.cpp) 🔥 | ☐ | #25 + sum per level; keep the smallest level with the max sum. *(Asked UTA SDE-1 2025.)* |
+| 27 | [Day12_June3/60_ZigZagTreeTraversal.cpp](Day12_June3/60_ZigZagTreeTraversal.cpp) | ☐ | Level order + a `leftToRight` flag; reverse alternate levels. |
+| 28 | [Day11_June2/56_DiameterOfBinaryTree.cpp](Day11_June2/56_DiameterOfBinaryTree.cpp) | ☐ | **"Return height, update a global answer":** `dia = max(dia, lh + rh)`. O(n). |
+| 29 | [Day14_June5/67_LowestCommonAncestorInBinaryTree.cpp](Day14_June5/67_LowestCommonAncestorInBinaryTree.cpp) 🔥 | ☐ | `if (!root \|\| root == a \|\| root == b) return root;` Both sides non-null → root; else the non-null side. |
+| 30 | 🆕 [Min Distance Between Two Nodes (GFG)](https://www.geeksforgeeks.org/problems/min-distance-between-two-given-nodes-of-a-binary-tree/1) 🔥 | ☐ | Follow-up to #29: `dist(LCA, a) + dist(LCA, b)`. *(Asked UTA SDE-1 2025.)* |
+| 31 | [Day15_June6/70_MaximumSumOfNon-AdjacentNodes.cpp](Day15_June6/70_MaximumSumOfNon-AdjacentNodes.cpp) 🔥 | ☐ | **Tree DP:** return `{take, skip}`; `take = val + L.skip + R.skip`; `skip = max(L) + max(R)`. |
 
-➕ [Day13_June4/65_LeftViewOfBinaryTree.cpp](Day13_June4/65_LeftViewOfBinaryTree.cpp) · [Day13_June4/63_TopViewOfBinaryTree.cpp](Day13_June4/63_TopViewOfBinaryTree.cpp) · [Day13_June4/62_VerticalTreeTraversal.cpp](Day13_June4/62_VerticalTreeTraversal.cpp) · [Day12_June3/57_BalancedTreeCheck.cpp](Day12_June3/57_BalancedTreeCheck.cpp) · [Day14_June5/68_KSumPaths.cpp](Day14_June5/68_KSumPaths.cpp) · [Day13_June4/61_TreeBoundaryTraversal.cpp](Day13_June4/61_TreeBoundaryTraversal.cpp)
+➕ [Day13_June4/65_LeftViewOfBinaryTree.cpp](Day13_June4/65_LeftViewOfBinaryTree.cpp) · [Day13_June4/63_TopViewOfBinaryTree.cpp](Day13_June4/63_TopViewOfBinaryTree.cpp) · [Day13_June4/62_VerticalTreeTraversal.cpp](Day13_June4/62_VerticalTreeTraversal.cpp) · [Day12_June3/57_BalancedTreeCheck.cpp](Day12_June3/57_BalancedTreeCheck.cpp) · [Day14_June5/68_KSumPaths.cpp](Day14_June5/68_KSumPaths.cpp) · 🆕🔥 [LC 863 All Nodes Distance K in Binary Tree](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) *(asked in a 2026 HM round)*
 
 ### Block D · BST (1 hr)
-| # | Open this file | Mode | Key idea |
+| # | Open this file | ☐ | Key idea |
 |---|---|---|---|
-| 32 | [Day15_June6/71_PartialBST.cpp](Day15_June6/71_PartialBST.cpp) | ⭐ | Validate BST: pass a `(min, max)` range down (use `long long` bounds). ⚠ Your file allows `<=`; the LeetCode 98 version needs strict `<`. Know both. |
-| 33 | [Day15_June6/72_FindK-thSmallestElementInBST##.cpp](Day15_June6/72_FindK-thSmallestElementInBST%23%23.cpp) | ⭐ | Inorder = sorted; count until k. *(Follow-up: Morris traversal for O(1) space.)* |
-| 34 | [Day16_June9/74_LCAOfTwoNodesInABST.cpp](Day16_June9/74_LCAOfTwoNodesInABST.cpp) | ⭐ | Both smaller → go left; both bigger → go right; else the current node. O(h). |
+| 32 | [Day15_June6/71_PartialBST.cpp](Day15_June6/71_PartialBST.cpp) | ☐ | Validate BST: pass a `(min, max)` range down, `long long` bounds. ⚠ Your file allows `<=`; LeetCode 98 needs strict `<`. Know both. |
+| 33 | [Day15_June6/72_FindK-thSmallestElementInBST##.cpp](Day15_June6/72_FindK-thSmallestElementInBST%23%23.cpp) | ☐ | Inorder = sorted; count until k. *(Follow-up: Morris traversal for O(1) space.)* |
+| 34 | [Day16_June9/74_LCAOfTwoNodesInABST.cpp](Day16_June9/74_LCAOfTwoNodesInABST.cpp) | ☐ | Both smaller → left; both bigger → right; else the current node. O(h). |
 
 ➕ [Day15_June6/73_PredecessorAndSuccessorInBST.cpp](Day15_June6/73_PredecessorAndSuccessorInBST.cpp) · [Day16_June9/75_PairSumInBST.cpp](Day16_June9/75_PairSumInBST.cpp) · [Day16_June9/79_ConstructBSTFromPreorderTraversal.cpp](Day16_June9/79_ConstructBSTFromPreorderTraversal.cpp)
 
 ### Block E · Heap (1 hr 15 min)
-| # | Open this file | Mode | Key idea |
+| # | Open this file | ☐ | Key idea |
 |---|---|---|---|
-| 35 | [Day16_June9/81_KthLargestElementInAnArray.cpp](Day16_June9/81_KthLargestElementInAnArray.cpp) | ⭐ | Min-heap of size k: push, pop if size > k → top. O(n log k). |
-| 36 | [Day17_June10/84_TopKFrequentElements.cpp](Day17_June10/84_TopKFrequentElements.cpp) | ⭐ | Frequency map → min-heap of `{freq, val}` of size k. *(Follow-up: bucket sort, O(n).)* |
-| 37 | 🆕 [LC 295 · Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) 🔥 | ⭐ | Max-heap = lower half, min-heap = upper half; keep sizes within 1; the median comes from the tops. *(Asked repeatedly.)* |
+| 35 | [Day16_June9/81_KthLargestElementInAnArray.cpp](Day16_June9/81_KthLargestElementInAnArray.cpp) | ☐ | Min-heap of size k: push, pop if size > k → top. O(n log k). |
+| 36 | [Day17_June10/84_TopKFrequentElements.cpp](Day17_June10/84_TopKFrequentElements.cpp) | ☐ | Frequency map → min-heap of `{freq, val}` of size k. *(Follow-up: bucket sort, O(n).)* |
+| 37 | 🆕 [LC 295 Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) 🔥 | ☐ | Max-heap = lower half, min-heap = upper half; sizes within 1; the median comes from the tops. |
 
-➕ [Day17_June10/86_KClosestPointsToOrigin.cpp](Day17_June10/86_KClosestPointsToOrigin.cpp) · [Day17_June10/87_ConnectRopes.cpp](Day17_June10/87_ConnectRopes.cpp) · [Day17_June10/83_FindKClosestElements.cpp](Day17_June10/83_FindKClosestElements.cpp) · 🆕🔥 [LC 1642 Furthest Building You Can Reach](https://leetcode.com/problems/furthest-building-you-can-reach/) *(read the idea)*
+➕ [Day17_June10/86_KClosestPointsToOrigin.cpp](Day17_June10/86_KClosestPointsToOrigin.cpp) · [Day17_June10/87_ConnectRopes.cpp](Day17_June10/87_ConnectRopes.cpp) · [Day17_June10/83_FindKClosestElements.cpp](Day17_June10/83_FindKClosestElements.cpp) · 🆕🔥 [LC 1642 Furthest Building You Can Reach](https://leetcode.com/problems/furthest-building-you-can-reach/)
+
+> Running late? Move #22 and #27 to ➕. Nothing else.
 
 ---
 
 ## 📅 DAY 3 · Sat Dec 20
-**Graphs → DP → Mock → LP** · ~9 hrs
+**Graphs → Dynamic Programming** · ~8 hrs with breaks
+
+🔁 **Warm-up recall (20 min, no peeking):** ☐ #20 Detect & Remove Loop · ☐ #31 Max Sum of Non-Adjacent Nodes
 
 ### Block A · Graphs (3 hrs 30 min): the most-asked topic in 2025–26 reports
-| # | Open this file | Mode | Key idea |
+| # | Open this file | ☐ | Key idea |
 |---|---|---|---|
-| 38 | First read your notes: [Day23_June18/Graphs.txt](Day23_June18/Graphs.txt). Then [Day23_June18/111_BFSOfGraph.cpp](Day23_June18/111_BFSOfGraph.cpp) + [Day23_June18/112_DFSOfGraph.cpp](Day23_June18/112_DFSOfGraph.cpp) | ⭐ | Write both templates in one sitting: adjacency list + `visited`. O(V + E). |
-| 39 | [Day28_June25/125_NumberOfIslands.cpp](Day28_June25/125_NumberOfIslands.cpp) 🔥 | ⭐ | For each unvisited `'1'`: DFS/BFS to mark the whole island, `count++`. Grid `dr[]/dc[]` arrays + bounds check. |
-| 40 | [Day28_June25/126_RottingOranges.cpp](Day28_June25/126_RottingOranges.cpp) 🔥🔥 | ⭐ | **Multi-source BFS:** push ALL rotten oranges first, BFS level = 1 minute, count fresh ones; any fresh left → −1. *(Asked in several 2025–26 rounds.)* |
-| 41 | First read [Day26_June23/TOPOLOGICAL_SORT.txt](Day26_June23/TOPOLOGICAL_SORT.txt). Then [Day26_June23/120_TopologicalSort.cpp](Day26_June23/120_TopologicalSort.cpp) | ⭐ | **Kahn's:** indegree; queue all 0s; pop → append → decrement neighbours. |
-| 42 | [Day27_June24/122_CourseScheduleII.cpp](Day27_June24/122_CourseScheduleII.cpp) 🔥 | ⭐ | Kahn's on prerequisites; `result.size() < n` → cycle → return empty. *(Asked 2026.)* |
-| 43 | [Day29_June27/128_DijkstraAlgorithm.cpp](Day29_June27/128_DijkstraAlgorithm.cpp) | ⭐ | Min-heap `{dist, node}`; skip stale entries; relax edges. O(E log V). No negative weights. |
-| 44 | [Day29_June27/129_PathWithMinimumEffort.cpp](Day29_June27/129_PathWithMinimumEffort.cpp) | ⭐ | Dijkstra on a grid; the cost of a path = the max step along it: `newEff = max(eff, abs diff)`. |
-| 45 | [4thFolder_LeetCodeDailyQuestions/Medium/35_MinimumCostPathEdgeWithEdgeReversals.cpp](4thFolder_LeetCodeDailyQuestions/Medium/35_MinimumCostPathEdgeWithEdgeReversals.cpp) 🔥 | ⭐ | Add each edge reversed with cost `2w`, then Dijkstra. **The same trick as "Minimum Penalty Path" (asked 2026):** forward edge cost 0, reverse cost 1 → **0-1 BFS** with a deque (cost 0 → `push_front`, cost 1 → `push_back`). |
-| 46 | 🆕 [LC 547 · Number of Provinces](https://leetcode.com/problems/number-of-provinces/) | ⭐ | Solve it with DFS first (you know that), then **learn DSU on it:** `parent[i] = i`, `find` with path compression, union by rank/size; answer = number of roots. *(DSU was asked twice in 2025–26.)* |
+| 38 | First read your notes: [Day23_June18/Graphs.txt](Day23_June18/Graphs.txt). Then [Day23_June18/111_BFSOfGraph.cpp](Day23_June18/111_BFSOfGraph.cpp) + [Day23_June18/112_DFSOfGraph.cpp](Day23_June18/112_DFSOfGraph.cpp) | ☐ | Both templates in one sitting: adjacency list + `visited`. O(V + E). |
+| 39 | [Day28_June25/125_NumberOfIslands.cpp](Day28_June25/125_NumberOfIslands.cpp) 🔥 | ☐ | Each unvisited `'1'` → DFS/BFS to mark the island, `count++`. `dr[]/dc[]` + bounds check. |
+| 40 | [Day28_June25/126_RottingOranges.cpp](Day28_June25/126_RottingOranges.cpp) 🔥🔥 | ☐ | **Multi-source BFS:** push ALL rotten oranges first; one BFS level = 1 minute; count fresh ones; any left → −1. |
+| 41 | First read [Day26_June23/TOPOLOGICAL_SORT.txt](Day26_June23/TOPOLOGICAL_SORT.txt). Then [Day26_June23/120_TopologicalSort.cpp](Day26_June23/120_TopologicalSort.cpp) | ☐ | **Kahn's:** indegree; queue all 0s; pop → append → decrement neighbours. |
+| 42 | [Day27_June24/122_CourseScheduleII.cpp](Day27_June24/122_CourseScheduleII.cpp) 🔥 | ☐ | Kahn's on prerequisites; `result.size() < n` → cycle → return empty. |
+| 43 | [Day29_June27/128_DijkstraAlgorithm.cpp](Day29_June27/128_DijkstraAlgorithm.cpp) | ☐ | Min-heap `{dist, node}`; skip stale entries; relax edges. O(E log V). |
+| 44 | [Day29_June27/129_PathWithMinimumEffort.cpp](Day29_June27/129_PathWithMinimumEffort.cpp) | ☐ | Dijkstra on a grid; `newEff = max(eff, abs diff)`. |
+| 45 | [4thFolder_LeetCodeDailyQuestions/Medium/35_MinimumCostPathEdgeWithEdgeReversals.cpp](4thFolder_LeetCodeDailyQuestions/Medium/35_MinimumCostPathEdgeWithEdgeReversals.cpp) 🔥 | ☐ | Add the reversed edge with cost `2w` → Dijkstra. **The same trick as "Minimum Penalty Path" (asked 2026):** forward 0, reverse 1 → **0-1 BFS** with a deque (0 → `push_front`, 1 → `push_back`). |
+| 46 | 🆕 [LC 547 Number of Provinces](https://leetcode.com/problems/number-of-provinces/) | ☐ | Solve with DFS first, then **learn DSU on it:** `parent[i] = i`, `find` with path compression, union by rank/size; answer = number of roots. |
 
-➕ [Day25_June20/117_DirectedGraphCycle.cpp](Day25_June20/117_DirectedGraphCycle.cpp) · [Day25_June20/116_UndirectedGraphCycle.cpp](Day25_June20/116_UndirectedGraphCycle.cpp) · [Day24_June19/115_ReorderRoutesToMakeAllPathsLeadToTheCityZero.cpp](Day24_June19/115_ReorderRoutesToMakeAllPathsLeadToTheCityZero.cpp) *(same "reverse edge cost" idea as #45)* · [Day27_June24/124_FloodFill.cpp](Day27_June24/124_FloodFill.cpp) · [Day29_June27/SnakesAndLadders.cpp](Day29_June27/SnakesAndLadders.cpp) · 🆕 [LC 684 Redundant Connection](https://leetcode.com/problems/redundant-connection/) *(DSU practice)* · 🆕🔥 [LC 399 Evaluate Division](https://leetcode.com/problems/evaluate-division/) *(read the idea: weighted graph, DFS multiplying edge weights)*
+➕ [Day25_June20/117_DirectedGraphCycle.cpp](Day25_June20/117_DirectedGraphCycle.cpp) · [Day25_June20/116_UndirectedGraphCycle.cpp](Day25_June20/116_UndirectedGraphCycle.cpp) · [Day24_June19/115_ReorderRoutesToMakeAllPathsLeadToTheCityZero.cpp](Day24_June19/115_ReorderRoutesToMakeAllPathsLeadToTheCityZero.cpp) *(same reverse-edge idea as #45)* · [Day27_June24/124_FloodFill.cpp](Day27_June24/124_FloodFill.cpp) · [Day29_June27/SnakesAndLadders.cpp](Day29_June27/SnakesAndLadders.cpp) · 🆕 [LC 684 Redundant Connection](https://leetcode.com/problems/redundant-connection/) · 🆕🔥 [LC 399 Evaluate Division](https://leetcode.com/problems/evaluate-division/)
 
 ### Block B · Dynamic Programming (2 hrs 30 min)
-| # | Open this file | Mode | Key idea |
+| # | Open this file | ☐ | Key idea |
 |---|---|---|---|
-| 47 | [6th_HackerRank/CollegeDailyContest/Day8_13thMarch/23_HouseRobber.cpp](6th_HackerRank/CollegeDailyContest/Day8_13thMarch/23_HouseRobber.cpp) 🔥 | ⭐ | **Do the full ladder out loud:** recursion → memo → tabulation → O(1) space (two variables). `dp[i] = max(dp[i−1], a[i] + dp[i−2])`. *(This exact ladder was asked in 2026.)* |
-| 48 | [6th_HackerRank/CollegeDailyContest/Day6_11thMarch/18_UniquePathsI.cpp](6th_HackerRank/CollegeDailyContest/Day6_11thMarch/18_UniquePathsI.cpp) | ⭐ | 2D grid DP: `dp[i][j] = dp[i−1][j] + dp[i][j−1]`; first row/column = 1. Follow-up: a 1D array. |
-| 49 | [Day18_June11/88_0-1KnapsackProblem.cpp](Day18_June11/88_0-1KnapsackProblem.cpp) | ⭐ | Take / not-take (same as #23!). `dp[i][w] = max(skip, val + dp[i−1][w − wt])` if it fits. Memo first, then tabulation. |
-| 50 | [Day18_June11/90_PartionEqualSubsetSum.cpp](Day18_June11/90_PartionEqualSubsetSum.cpp) | ⭐ | Odd total → false; otherwise subset sum to `total / 2` (a boolean knapsack). |
-| 51 | [Day20_June13/97_CoinChange.cpp](Day20_June13/97_CoinChange.cpp) | ⭐ | Unbounded: `dp[a] = min(dp[a], dp[a − c] + 1)`; `dp[0] = 0`, the rest INF; INF → −1. |
-| 52 | [Day20_June13/98_LongestCommonSubsequence.cpp](Day20_June13/98_LongestCommonSubsequence.cpp) | ⭐ | Equal → `1 + dp[i−1][j−1]`; else `max(dp[i−1][j], dp[i][j−1])`. The parent of all string DP. |
+| 47 | [6th_HackerRank/CollegeDailyContest/Day8_13thMarch/23_HouseRobber.cpp](6th_HackerRank/CollegeDailyContest/Day8_13thMarch/23_HouseRobber.cpp) 🔥 | ☐ | **The full ladder, out loud:** recursion → memo → tabulation → O(1) space. `dp[i] = max(dp[i−1], a[i] + dp[i−2])`. *(This exact ladder was asked in 2026.)* |
+| 48 | [6th_HackerRank/CollegeDailyContest/Day6_11thMarch/18_UniquePathsI.cpp](6th_HackerRank/CollegeDailyContest/Day6_11thMarch/18_UniquePathsI.cpp) | ☐ | Grid DP: `dp[i][j] = dp[i−1][j] + dp[i][j−1]`; first row/column = 1. Follow-up: 1D array. |
+| 49 | [Day18_June11/88_0-1KnapsackProblem.cpp](Day18_June11/88_0-1KnapsackProblem.cpp) | ☐ | Take / not-take (same as #23). `dp[i][w] = max(skip, val + dp[i−1][w − wt])`. |
+| 50 | [Day18_June11/90_PartionEqualSubsetSum.cpp](Day18_June11/90_PartionEqualSubsetSum.cpp) | ☐ | Odd total → false; otherwise subset sum to `total / 2`. |
+| 51 | [Day20_June13/97_CoinChange.cpp](Day20_June13/97_CoinChange.cpp) | ☐ | Unbounded: `dp[a] = min(dp[a], dp[a − c] + 1)`; INF → −1. |
+| 52 | [Day20_June13/98_LongestCommonSubsequence.cpp](Day20_June13/98_LongestCommonSubsequence.cpp) | ☐ | Equal → `1 + diag`; else `max(top, left)`. The parent of all string DP. |
+
+> Running late? Keep **#47, #49, #52** (one each of 1D, knapsack-style choice, 2-string DP). Move #48, #50, #51 to ➕. Never cut graphs to make room for DP.
 
 ➕ [6th_HackerRank/CollegeDailyContest/Day9_14thMarch/27_EditDistance.cpp](6th_HackerRank/CollegeDailyContest/Day9_14thMarch/27_EditDistance.cpp) · [Day21_June16/104_LongestPalindromicSubsequence.cpp](Day21_June16/104_LongestPalindromicSubsequence.cpp) · [Day20_June13/99_LongestCommonSubstring.cpp](Day20_June13/99_LongestCommonSubstring.cpp) · [Day18_June11/89_SubsetSumProblem.cpp](Day18_June11/89_SubsetSumProblem.cpp) · [Day19_June12/94_TargetSum.cpp](Day19_June12/94_TargetSum.cpp) · [6th_HackerRank/CollegeDailyContest/Day5_10thMarch/14_JumpGame.cpp](6th_HackerRank/CollegeDailyContest/Day5_10thMarch/14_JumpGame.cpp)
 
-### Block C · Evening (2 hrs)
-- [ ] **LP stories (45 min):** write the 5 stories (see the LP section below).
-- [ ] **Mock interview (50 min).** Timer on, paper only, **talk out loud the whole time**, no peeking:
-  - 🆕🔥 [LC 1376 · Time Needed to Inform All Employees](https://leetcode.com/problems/time-needed-to-inform-all-employees/): a near-copy of it was asked in a 2026 intern Round 1 (tests BFS/DFS on a tree)
-  - 🆕🔥 [LC 1011 · Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/): this is #8 (Allocate Pages) in disguise. Can you spot it?
-- [ ] **Say each LP story out loud once (20 min).**
-- [ ] **Sleep by 11 pm.** A tired brain loses more marks than one missed topic.
+---
+
+## 📅 DAY 4 · Sun Dec 21 · Partial DSA day (~3 hrs 30 min)
+**Design-a-data-structure → Full mock → Fix weak spots**
+
+🔁 **Warm-up recall (20 min, no peeking):** ☐ #40 Rotting Oranges · ☐ #47 House Robber (memo → O(1) space)
+
+### Block A · Design a Data Structure (1 hr): the "logical & maintainable" style of DSA
+These are DSA problems where you write a **class** with clean methods, which is exactly what Interview 2 grades.
+| # | Open this file | ☐ | Key idea |
+|---|---|---|---|
+| 53 | [Day9_May29/49_SpecialStack.cpp](Day9_May29/49_SpecialStack.cpp) | ☐ | Min Stack: a second stack (or pairs `{val, minSoFar}`) → `getMin()` in O(1). Write it as a proper class: `push / pop / top / getMin`. |
+| 54 | 🆕 [LC 146 LRU Cache](https://leetcode.com/problems/lru-cache/) 🔥 | ☐ | `unordered_map<key, node*>` + doubly linked list (most recent at the front). Helpers `remove(node)` and `insertFront(node)` → `get` / `put` in O(1). A classic Amazon question that reuses your linked-list skills. |
+
+➕ 🆕 [LC 380 Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o1/) · 🆕 [LC 155 Min Stack](https://leetcode.com/problems/min-stack/) *(the LeetCode version of #53)*
+
+### Block B · Full mock (1 hr 30 min): simulate the real day
+Two problems, **45 min each**, timer on, paper only, **talk out loud the whole time**, follow the "maintainable code rules" below:
+- ☐ 🆕🔥 [LC 1376 Time Needed to Inform All Employees](https://leetcode.com/problems/time-needed-to-inform-all-employees/): a near-copy was asked in a 2026 intern round (BFS/DFS on a tree)
+- ☐ 🆕🔥 [LC 1011 Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/): this is #8 in disguise. Spot it.
+
+### Block C · Fix weak spots (40 min)
+- ☐ Open your pattern diary. **Re-solve the 2 problems marked ✗ that felt hardest**, without looking.
+- Then stop DSA for the day.
 
 ---
 
-## 📅 DAY 4 · Sun Dec 21: Interview day
-- [ ] Read your **pattern diary** + the **cheat sheet** below (20 min)
-- [ ] Warm-up on paper (20 min): #19 Reverse Linked List and #25 Level Order
-- [ ] Say "Tell me about yourself" + your 2 strongest LP stories out loud once
-- ❌ **No new problems.**
+## 📅 Mon Dec 22 · Interview day (DSA only)
+- ☐ Morning (30 min): read the pattern diary + the cheat sheet below.
+- ☐ Warm-up on paper (20 min): #19 Reverse Linked List + #25 Level Order.
+- ❌ No new problems.
+- **Between rounds:** water, a 2-min walk, then glance at the cheat sheet. **Don't replay the previous round.** Every round is scored separately, so one bad round doesn't sink you.
 
 ---
 
-## Topics deliberately SKIPPED (permission to ignore until after the interview)
-`Day3_May22/20, 21` · `Day4_May23/22, 23, 24, 25, 27, 28, 29` · `Day5_May24/31` · `Day7_May27/36, 37` · `Day8_May28/42` · `Day10_May30/50, 52, 53` · `Day16_June9/76, 77, 78, 80, 82` · `Day17_June10/85` · `Day19_June12/91–93, 95, 96` · `Day20_June13/100` · `Day21_June16/101–103, 105` · `Day22_June17/106–110` · `Day24_June19/114` · `Day25_June20/118` · `Day26_June23/119` · `Day27_June24/121, 123` · `Day28_June25/127` · all of `5th_Strivers/DP` · `4thFolder…/Hard` · `OOPS` · `Infosys`
-*(They're fine problems, just low-probability for a Round 1 or covered by a core problem with the same pattern.)*
-
----
+## Maintainable code rules (apply to every DSA answer, critical for Interview 2)
+1. **Meaningful names:** `freq`, `visited`, `minHeap`, `isPossible()`, not `a`, `b`, `temp2`.
+2. **Small helper functions:** `bfs()`, `isValid(r, c)`, `canAllocate(limit)`. The main function should read like the steps of the algorithm.
+3. **Handle bad input up front:** empty array, `k > n`, null root → return early with a clear value.
+4. **No magic numbers:** `const int DIRS[4][2] = {{-1,0},{1,0},{0,-1},{0,1}};`
+5. **No globals:** pass by reference (`const vector<int>&`) or use class members.
+6. **If they change the requirement mid-way** ("now k queries", "now a stream", "now return the path"): change **one** function, not everything. Interview 2 is testing exactly this.
+7. **Say your test cases out loud** after coding: normal, edge, large.
 
 ## Pattern cheat sheet: problem signal → technique
 | Signal | Technique | Your reference |
@@ -195,13 +209,14 @@
 | Tree: combine left + right at each node | Post-order, return a value, update a global answer | #28, #31 |
 | Choices + "max / min / count ways" | DP: recursion → memo → tabulation | #47–51 |
 | Two strings compared | LCS-family 2D DP | #52 |
+| "Design a structure with O(1) get / put / min" | HashMap + linked list / extra stack | #53, #54 |
 
-## In-the-room protocol
+## In-the-room protocol (every coding round)
 1. Repeat the problem in your own words. Ask: size? negatives? duplicates? empty input?
 2. Walk one small example by hand.
-3. State the brute force + its complexity (30 sec).
-4. Name the pattern out loud → optimise → **get a nod before coding.**
-5. Clean code: good names, small helper functions (Amazon grades *maintainable* code).
+3. Brute force + its complexity (30 sec).
+4. Name the pattern → optimise → **get a nod before coding.**
+5. Code using the maintainable code rules above.
 6. **Dry-run your own code** on the example. You can't run it.
 7. Edge cases: empty, single element, all equal, negatives, overflow → `long long`.
 8. State time + space. Welcome the follow-up.
@@ -215,25 +230,9 @@ unordered_map<int,int> mp;  if (mp.count(x)) ...;  for (auto& [k, v] : mp) ...
 sort(v.begin(), v.end(), [](const auto& a, const auto& b){ return a[0] < b[0]; });
 lower_bound(v.begin(), v.end(), x) - v.begin();
 deque<int> dq; dq.push_front(x); dq.pop_back();
-int dr[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+const int DIRS[4][2] = {{-1,0},{1,0},{0,-1},{0,1}};
 int mid = lo + (hi - lo) / 2;   long long sum = 0;
 ```
 
----
-
-## LP prep (small, but Round 1 almost always opens with it)
-Write **5 STAR stories** (Situation → Task → **Action, using "I" not "we"** → Result, with a number if possible):
-| Story | Answers questions like |
-|---|---|
-| 1. Hardest project / technical problem you owned | Ownership, Dive Deep, "most challenging project" |
-| 2. A tight deadline you met (or nearly missed) | Deliver Results, Bias for Action, "missed a deadline?" |
-| 3. A disagreement with a teammate or mentor | Have Backbone; Disagree and Commit, Earn Trust |
-| 4. Critical feedback you received / a mistake you made | Learn and Be Curious, Earn Trust *(asked Oct 2026)* |
-| 5. Learned something fast / did more than was asked | Learn and Be Curious, Customer Obsession, "exceeded expectations" *(asked 2026)* |
-
-Also prepare: a 60–90 sec **"Tell me about yourself"**, a **2-levels-deep explanation of your main project**, and one honest line on **how you use AI tools and verify their output** (asked in some 2026 rounds).
-
-## Logistics
-- [ ] Check the invite: whiteboard/paper (in person) or shared editor (virtual)? Practise in that medium.
-- [ ] Resume printed / open; you must be able to defend every line.
-- [ ] 1–2 questions ready for the interviewer.
+## Deliberately SKIPPED (ignore until after the interview)
+`Day3_May22/20, 21` · `Day4_May23/22, 23, 24, 25, 27, 28, 29` · `Day5_May24/31` · `Day7_May27/36, 37` · `Day8_May28/42` · `Day10_May30/50, 52, 53` · `Day16_June9/76, 77, 78, 80, 82` · `Day17_June10/85` · `Day19_June12/91–93, 95, 96` · `Day20_June13/100` · `Day21_June16/101–103, 105` · `Day22_June17/106–110` · `Day24_June19/114` · `Day25_June20/118` · `Day26_June23/119` · `Day27_June24/121, 123` · `Day28_June25/127` · all of `5th_Strivers/DP` · `4thFolder…/Hard` · `Infosys`

@@ -28,21 +28,26 @@ class Solution {
   public:
     vector<int> nextLargerElement(vector<int>& arr) {
         // code here
-        vector<int> vec;
-        vec.resize(arr.size());
+        int n = arr.size();
+        
+        vector<int> ans(n);
         stack<int> st;
         
-        for(int i = arr.size() - 1; i>= 0; i--) {
+        for(int i = n - 1; i >= 0; i--) {
             while(!st.empty() && arr[i] >= st.top()) {
                 st.pop();
             }
+            
             if(st.empty()) {
-                vec[i] = -1;
-            } else {
-                vec[i] = st.top();
+                ans[i] = -1;
             }
+            else {
+                ans[i] = st.top();
+            }
+            
             st.push(arr[i]);
         }
-        return vec;
+        
+        return ans;
     }
 };

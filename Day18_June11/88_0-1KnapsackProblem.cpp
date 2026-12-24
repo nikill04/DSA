@@ -117,12 +117,11 @@ class Solution {
     int helper3(int W, vector<int> val, vector<int> wt, int n) {
         //  the below code we can write similarly above from the above memorization code.
         
-        int mat[n + 1][W + 1];
+        vector<vector<int>> mat(n + 1, vector<int>(W + 1, 0));
         
-        for(int i = 0; i <= n; i++) {
-            for(int j = 0; j <= W; j++) {
-                if(i == 0 || j == 0) mat[i][j] = 0;
-                else if(wt[i - 1] <= j) {
+        for(int i = 1; i <= n; i++) {
+            for(int j = 1; j <= W; j++) {
+                if(wt[i - 1] <= j) {
                     int val1 = val[i - 1] + mat[i - 1][j - wt[i - 1]];
                     int val2 = mat[i - 1][j];
                     

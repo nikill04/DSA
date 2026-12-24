@@ -99,50 +99,50 @@ Node *removeLoop(Node *head)
 
 
     // OR THE BELOW ONE IS FLOYD LOOP DETECTION AND REMOVAL
-    //     if (head == NULL || head->next == NULL)
-    //         return head;
+        if (head == NULL || head->next == NULL)
+            return head;
 
-    //     Node *slow = head;
-    //     Node *fast = head;
+        Node *slow = head;
+        Node *fast = head;
 
-    //     // Step 1: Detect loop using Floyd’s algorithm
-    //     while (fast && fast->next)
-    //     {
-    //         slow = slow->next;
-    //         fast = fast->next->next;
+        // Step 1: Detect loop using Floyd’s algorithm
+        while (fast && fast->next)
+        {
+            slow = slow->next;
+            fast = fast->next->next;
 
-    //         if (slow == fast)
-    //             break; // Loop detected
-    //     }
+            if (slow == fast)
+                break; // Loop detected
+        }
 
-    //     // Step 2: If no loop found, return
-    //     if (fast == NULL || fast->next == NULL)
-    //         return head;
+        // Step 2: If no loop found, return
+        if (fast == NULL || fast->next == NULL)
+            return head;
 
-    //     // Step 3: Find the start of the loop
-    //     slow = head;
-    //     if (slow == fast)
-    //     {
-    //         // Loop starts at head, find the last node in the loop
-    //         while (fast->next != slow)
-    //         {
-    //             fast = fast->next;
-    //         }
-    //     }
-    //     else
-    //     {
-    //         // Move both one step at a time to find the node before the loop start
-    //         while (slow->next != fast->next)
-    //         {
-    //             slow = slow->next;
-    //             fast = fast->next;
-    //         }
-    //     }
+        // Step 3: Find the start of the loop
+        slow = head;
+        if (slow == fast)
+        {
+            // Loop starts at head, find the last node in the loop
+            while (fast->next != slow)
+            {
+                fast = fast->next;
+            }
+        }
+        else
+        {
+            // Move both one step at a time to find the node before the loop start
+            while (slow->next != fast->next)
+            {
+                slow = slow->next;
+                fast = fast->next;
+            }
+        }
 
-    //     // Step 4: Break the loop
-    //     fast->next = NULL;
+        // Step 4: Break the loop
+        fast->next = NULL;
 
-    //     return head;
+        return head;
     /*
     when the **loop starts at the head** (i.e. there is no “tail” leading into the cycle and the cycle length is the entire list), Floyd’s pointers will **always** first meet back at the head. Here’s why:
 

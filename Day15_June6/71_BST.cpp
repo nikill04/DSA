@@ -27,20 +27,20 @@ Node* deletionInBST(Node* root, int data) {
     if(root == NULL) return root;
     if(root -> data == data) {
         // 0 child
-        if(root -> left == NULL && root -> right == NULL) {
+        if(!(root -> left) && !(root -> right)) {
             delete root;
             return NULL;
         }
 
         // 1 child
         // Left child
-        else if(root -> left != NULL && root -> right == NULL) {
+        else if(root -> left && !(root -> right)) {
             Node* temp = root -> left;
             delete root;
             return temp;
         }
         // Right child
-        else if(root -> left == NULL && root -> right != NULL) {
+        else if(!(root -> left) && root -> right) {
             Node* temp = root -> right;
             delete root;
             return temp;

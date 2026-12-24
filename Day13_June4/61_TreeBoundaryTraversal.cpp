@@ -77,47 +77,47 @@ class Node {
 class Solution {
   public:
     vector<int> vec;
-    
+
     void leftBoundary(Node* root) {
-        // if(!root -> left && !root -> right) return;
-        
-        // vec.push_back(root -> data);
-        // if(root -> left) leftBoundary(root -> left);
-        // else if(root -> right) leftBoundary(root -> right);
-        
-        while(root -> left || root -> right) {
-            vec.push_back(root -> data);
-            if(root -> left) root = root -> left;
-            else if(root -> right) root = root -> right;
-        }
+        if(!root -> left && !root -> right) return;
+
+        vec.push_back(root -> data);
+        if(root -> left) leftBoundary(root -> left);
+        else if(root -> right) leftBoundary(root -> right);
+
+        // while(root -> left || root -> right) {
+        //     vec.push_back(root -> data);
+        //     if(root -> left) root = root -> left;
+        //     else if(root -> right) root = root -> right;
+        // }
     }
-    
+
     void inorderTraversal(Node* root) {  // It can be any traversal, not only inorder
         if(root == NULL) return;
-        
+
         inorderTraversal(root -> left);
         if(!root -> right && !root -> left) vec.push_back(root -> data);
         inorderTraversal(root -> right);
     }
-    
+
     void reverseRight(Node* root) {
         if(!root -> left && !root -> right) return;
-        
+
         if(root -> right) reverseRight(root -> right);
         else if(root -> left) reverseRight(root -> left);
         vec.push_back(root -> data);
     }
-    
+
     vector<int> boundaryTraversal(Node *root) {
         // code here
         if(root == NULL) return vec;
         vec.push_back(root -> data);
         if(!root -> left && !root -> right) return vec;
-        
+
         if(root -> left) leftBoundary(root -> left);
         inorderTraversal(root);
         if(root -> right) reverseRight(root -> right);
-        
+
         return vec;
     }
 };

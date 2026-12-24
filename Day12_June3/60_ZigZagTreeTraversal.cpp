@@ -90,31 +90,31 @@ class Solution {
         while(!dq.empty()) {
             int N = dq.size();
             
-            if(oddRow) {
-                while(N--) {
-                    Node* node = dq.back();
-                    dq.pop_back();
-                    
-                    vec.push_back(node -> data);
-                    
-                    if(node -> left) dq.push_front(node -> left);
-                    if(node -> right) dq.push_front(node -> right);
-                }
-            }
-            else {
+             if(oddRow) {
                 while(N--) {
                     Node* node = dq.front();
                     dq.pop_front();
                     vec.push_back(node -> data);
-                    
-                    if(node -> right) dq.push_back(node -> right);
+
                     if(node -> left) dq.push_back(node -> left);
+                    if(node -> right) dq.push_back(node -> right);
                 }
             }
-            
+            else {
+                while(N--) {
+                    Node* node = dq.back();
+                    dq.pop_back();
+
+                    vec.push_back(node -> data);
+
+                    if(node -> right) dq.push_front(node -> right);
+                    if(node -> left) dq.push_front(node -> left);
+                }
+            }
+
             oddRow = !oddRow;
         }
-        
+
         return;
     }
     

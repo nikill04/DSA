@@ -50,18 +50,15 @@ struct Node
 
 class Solution {
   public:
-    // Function to check if two trees are identical.
-    bool isIdentical(Node *r1, Node *r2) {
-        // Your Code here
-        if(r1 == NULL && r2 == NULL) return true;
-        if(!r1) return false;
-        if(!r2) return false;
+    bool isIdentical(Node* r1, Node* r2) {
+        // code here
+        if(!r1 && !r2) return true;
+        if(!r1 || !r2) return false;
         
-        bool a = isIdentical(r1 -> left, r2 -> left);
-        bool b = isIdentical(r1 -> right, r2 -> right);
+        bool leftTree = isIdentical(r1 -> left, r2 -> left);
+        bool rightTree = isIdentical(r1 -> right, r2 -> right);
         
-        if(a && b && r1 -> data == r2 -> data) return true;
+        if(leftTree && rightTree && r1 -> data == r2 -> data) return true;
         return false;
-        
     }
 };

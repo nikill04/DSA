@@ -62,7 +62,7 @@ public:
 
            traversing OrgGraph and making the edges reverse, it is simple. but we also need to go to the nodes from where we are receiving the edge, because it might be possible, the node is also pointing away to other node i.e., opposite direction. 
            so, OrgGraph says from where we are pointing away and simply reverse it.
-           BackGraph says from where we are getting pointed. So, we also go there for not leaving any nodes that are pointing away.
+           BackGraph says from where we are getting pointed. So, we also go there for not leaving any nodes that are pointing away from there.
 
            In example 1 only, 4 to 0 there is an edge no need to reverse it, but 4 is also pointing away to 5
         */

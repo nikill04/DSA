@@ -26,100 +26,69 @@ Constraints:
 
 
 
-/* A binary tree node structure
-
+/* Structure of binary tree node
 class Node {
   public:
     int data;
     Node* left;
     Node* right;
 
-    // Constructor to initialize a new node
     Node(int val) {
         data = val;
-        left = NULL;
-        right = NULL;
+        left = right = nullptr;
     }
-};
- */
+};*/
 
 class Solution {
   public:
-  
-    // int height(Node* root) {
-    //     if(root == NULL) return -1;
+    bool isBalanced(Node* root) {
+        // code here
+        pair<bool, int> ans = balanceCheck(root);
         
-    //     int a = height(root -> left);
-    //     int b = height(root -> right);
-        
-    //     return max(a, b) + 1;
-    // }
-    
-    pair<bool, int> balanceCheck(Node* root) {
-        if(root == NULL) return {true, -1};
-        
-        pair<bool, int> a = balanceCheck(root -> right);
-        pair<bool, int> b = balanceCheck(root -> left);
-        
-        int c = a.second - b.second;
-        
-        if(a.first && b.first && (c >= -1 && c <= 1)) {
-            return {true, max(a.second, b.second) + 1};
-        }
-        return {false, max(a.second, b.second) + 1};
+        return ans.first;
     }
     
-    bool isBalanced(Node* root) {
-        // Code here
+    pair<bool, int> balanceCheck(Node* root) {
+        if(!root) return {true, -1};
         
-        // if(!root || !(root -> left) && !(root -> right)) return true;
+        pair<bool, int> leftTree = balanceCheck(root -> left);
+        pair<bool, int> rightTree = balanceCheck(root -> right);
         
-        // bool a = isBalanced(root -> right);
-        // bool b = isBalanced(root -> left);
+        bool isCurrentBalanced = false;
+        if(leftTree.first && rightTree.first) {
+            if(abs(leftTree.second - rightTree.second) <= 1) isCurrentBalanced = true;
+        }
         
-        // int c = height(root -> left) - height(root -> right);
-        
-        // if(a && b && (c >= -1 && c <= 1)) return true;
-        // return false;
-        
-        
-        return balanceCheck(root).first;
+        return {isCurrentBalanced, max(leftTree.second, rightTree.second) + 1};
     }
 };
 
 
-
-/*
-pair<bool, int> isBalancedFast(Node* root) {
-                // base case
-        if(root == NULL)
-        {
-            pair<bool, int> p = make_pair(true, 0);
-            return p;
-        }
+// class Solution {
+//   public:
+//     bool isBalanced(Node* root) {
+//         // code here
+//         if(!root) return true;
         
-        pair<int,int> left = isBalancedFast(root->left);
-        pair<int,int> right = isBalancedFast(root->right);
+//         bool leftBalanced = isBalanced(root -> left);
+//         bool rightBalanced = isBalanced(root -> right);
         
+//         int leftTreeHeight = height(root -> left);
+//         int rightTreeHeight = height(root -> right);
         
-        bool leftAns = left.first;
-        bool rightAns = right.first;
+//         if(leftBalanced && rightBalanced) {
+//             if(abs(leftTreeHeight - rightTreeHeight) <= 1) return true;
+//         }
         
-        bool diff = abs (left.second - right.second ) <=1;
+//         return false;
+//     }
+    
+//     int height(Node * root) {
+//         if(!root) return -1;
         
-        pair<bool,int> ans;
-        ans.second = max(left.second, right.second) + 1;
+//         int leftHeight = height(root -> left);
+//         int rightHeight = height(root -> right);
         
-        if(leftAns && rightAns && diff) {
-           ans.first = true;
-        }
-        else
-        {
-            ans.first = false;
-        }
-        return ans;
-    }
-    bool isBalanced(Node *root)
-    {
-        return isBalancedFast(root).first;
-    }                     */
+//         return max(leftHeight, rightHeight) + 1;
+//     }
+// };

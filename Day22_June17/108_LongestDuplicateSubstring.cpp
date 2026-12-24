@@ -27,33 +27,29 @@ s consists of lowercase English letters.                    */
 class Solution {
 public:
     string longestDupSubstring(string s) {
-        // the below helper is correct, not the optimal approach. We have to optimise it, it is taking O(n ^ 3).
-        return helper(s);
-    }
+        int n = s.size();
 
-    string helper(string & s1) {
-        string s2 = s1;
-        int n = s1.size();
-        
-        pair<int, int> best = {0, 0};    // starting index of biggest repeated substring until now and it's length.
-       
-        for(int i = 0; i < n; i++) {
-            if(n - i < best.second) break;
+        vector<int> mat(n + 1, 0);
 
-            for(int j = i + 1; j < n; j++) {
-                int len = 0;
+        int maxLen = 0;
+        int endIndex = 0;
 
-                while(j + len < n && s1[i + len] == s2[j + len]) {
-                    len++;
+        for(int i = 1; i <= n; i++) {
+            for(int j = n; j >= 1; j--) {
+                if(s[i - 1] == s[j - 1] && i != j) {
+                    mat[j] = 1 + mat[j - 1];
+
+                    if(mat[j] > maxLen) {
+                        maxLen = mat[j];
+                        endIndex = i;
+                    }
                 }
-
-                if(len > best.second) {
-                    best.first = i;
-                    best.second = len;
+                else {
+                    mat[j] = 0;
                 }
             }
         }
 
-        return s1.substr(best.first, best.second);
+        return s.substr(endIndex - maxLen, maxLen);
     }
 };

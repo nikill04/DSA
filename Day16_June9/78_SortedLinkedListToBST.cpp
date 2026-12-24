@@ -78,64 +78,64 @@ class Solution {
         return t;
     }
     
-    LNode* mergeSortMiddle(LNode* head) {
-        if(!head || !head -> next) return head;
+    // LNode* mergeSortMiddle(LNode* head) {
+    //     if(!head || !head -> next) return head;
         
-        LNode* slowBack = NULL;
-        LNode* slow = head;
-        LNode* fast = head;
-        while(fast -> next && fast -> next -> next) {
-            slowBack = slow;
-            slow = slow -> next;
-            fast = fast -> next -> next;
-        }
-        return ((slowBack) ? slowBack : slow); // rememeber not (slowBack) ? return slowBack : return slow;
-    }
+    //     LNode* slowBack = NULL;
+    //     LNode* slow = head;
+    //     LNode* fast = head;
+    //     while(fast -> next && fast -> next -> next) {
+    //         slowBack = slow;
+    //         slow = slow -> next;
+    //         fast = fast -> next -> next;
+    //     }
+    //     return ((slowBack) ? slowBack : slow); // rememeber not (slowBack) ? return slowBack : return slow;
+    // }
     
-    LNode* merge(LNode* a, LNode* b) {
-        if(!a) return b;
-        else if(!b) return a;
+    // LNode* merge(LNode* a, LNode* b) {
+    //     if(!a) return b;
+    //     else if(!b) return a;
         
-        LNode* sortHead = new LNode(-1);
-        LNode* sort = sortHead;
+    //     LNode* sortHead = new LNode(-1);
+    //     LNode* sort = sortHead;
         
-        while(a && b) {
-            if(a -> data <= b -> data) {
-                sort -> next = new LNode(a -> data);
-                a = a -> next;
-            } else {
-                sort -> next = new LNode(b -> data);
-                b = b -> next;
-            }
-            sort = sort -> next;
-        }
-        if(a) {
-            sort -> next = a;
-        } else {
-            sort -> next = b;
-        }
-        // while(b) {
-        //     sort -> next = new LNode(b -> data);
-        //     b = b -> next;
-        //     sort = sort -> next;
-        // }
+    //     while(a && b) {
+    //         if(a -> data <= b -> data) {
+    //             sort -> next = new LNode(a -> data);
+    //             a = a -> next;
+    //         } else {
+    //             sort -> next = new LNode(b -> data);
+    //             b = b -> next;
+    //         }
+    //         sort = sort -> next;
+    //     }
+    //     if(a) {
+    //         sort -> next = a;
+    //     } else {
+    //         sort -> next = b;
+    //     }
+    //     // while(b) {
+    //     //     sort -> next = new LNode(b -> data);
+    //     //     b = b -> next;
+    //     //     sort = sort -> next;
+    //     // }
         
-        return sortHead -> next;
-    }
+    //     return sortHead -> next;
+    // }
     
-    LNode* mergeSort(LNode* head) {
-        if(head == NULL || head -> next == NULL) return head;
+    // LNode* mergeSort(LNode* head) {
+    //     if(head == NULL || head -> next == NULL) return head;
         
-        LNode* mid = mergeSortMiddle(head);
-        LNode* temp = mid -> next;
+    //     LNode* mid = mergeSortMiddle(head);
+    //     LNode* temp = mid -> next;
         
-        mid -> next = NULL;
+    //     mid -> next = NULL;
         
-        LNode* left = mergeSort(head);
-        LNode* right = mergeSort(temp);
+    //     LNode* left = mergeSort(head);
+    //     LNode* right = mergeSort(temp);
         
-        return merge(left, right);
-    }
+    //     return merge(left, right);
+    // }
     
     TNode *sortedListToBST(LNode *head) {
         // code here

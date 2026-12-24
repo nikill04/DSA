@@ -53,27 +53,31 @@ node* findMid(node * head) {
 }
 
 node* merge(node* a, node* b) {
-    if(a == NULL) return b;
-    if(b == NULL) return a;
+    if(!a) return b;
+    if(!b) return a;
+
     node* sort = new node(-1);
     node* sortHead = sort;
-    while(a != NULL && b != NULL) {
+
+    while(a && b) {
         if(a -> data <= b -> data) {
             sort -> next = a;
             a = a -> next;
-            sort = sort -> next;
         } else {
             sort -> next = b;
             b = b -> next;
-            sort = sort -> next;
         }
+
+        sort = sort -> next;
     }
-    while(a != NULL) {
+
+    while(a) {
         sort -> next = a;
         a = a -> next;
         sort = sort -> next;
     }
-    while(b != NULL) {
+
+    while(b) {
         sort -> next = b;
         b = b -> next;
         sort = sort -> next;

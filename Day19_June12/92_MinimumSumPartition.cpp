@@ -34,15 +34,10 @@ class Solution {
   public:
     int minDifference(vector<int>& arr) {
         // Your code goes here
-        
-        // int mini = INT_MAX;
-        // helper(arr, arr.size() - 1, mini, 0, 0);
-        // return mini;
-        
-        int diff = helper1(arr);
-        return diff;
+
+        return helper1(arr);
     }
-    
+
     int helper1(vector<int> & arr) {
         /*First we don't need to check for two subsets, if we consider one it is enough. Let's say total sum of the array is "Range" and sum of the two subsets are S1 and S2 respectively. 
         Now, 
@@ -53,22 +48,22 @@ class Solution {
                     = Range - 2S2             --> 1
         or Similary it can be = 2S1 - Range;  --> 2
         so, one subset or possible total sum values of one subset is enough.  Let's take equation 2. i.e., S1
-        
+
         Now, possible S1 values ranges from [0, Range], but not all values in that interval.
         we have to get to know what values are S1 can take. For, that we will do tabulation.
         */
         int mini = INT_MAX;
         int Range = accumulate(arr.begin(), arr.end(), 0);
         bool mat[arr.size() + 1][Range + 1];
-        
+
         for(int j = 1; j <= Range; j++) {
             mat[0][j] = false;
         }
-        
+
         for(int i = 0; i <= arr.size(); i++) {
             mat[i][0] = true;
         }
-        
+
         for(int i = 1; i <= arr.size(); i++) {
             for(int j = 1; j <= Range; j++) {
                 if(arr[i - 1] <= j) {
@@ -79,7 +74,7 @@ class Solution {
                 }
             }
         }
-        
+
         /* Now, we need to consider the last row of "mat", for what sum values are possible a subset or
         here S1, but we don't need to take all possible values from 0 to Range, only possible
         values from 0 to Range / 2 are sufficient. 
@@ -89,22 +84,29 @@ class Solution {
                        possible as it automatically present in S2. 
         So, only checking from 0 to half the Range values is sufficient.
         */
+
+        // for(int j = 0; j <= Range / 2; j++) {
+        //     if(mat[arr.size()][j] == true) mini = min(mini, abs(2 * j - Range));
+        // }
         
-        for(int j = 0; j <= Range / 2 + 1; j++) {
-            if(mat[arr.size()][j] == true) mini = min(mini, abs(2 * j - Range));
+        for(int j = Range / 2; j >= 0; j--) {
+            if(mat[arr.size()][j] == true) {
+                mini = min(mini, abs(2 * j - Range));
+                break;
+            }
         }
-        
+
         return mini;
     }
-    
+
     // void helper(vector<int>& arr, int n, int &mini, int sum1, int sum2) {
     //     if(n < 0) {
     //         mini = min(mini, abs(sum1 - sum2));
     //         return;
     //     } 
-        
+
     //     helper(arr, n - 1, mini, sum1 + arr[n], sum2);
-        
+
     //     helper(arr, n - 1, mini, sum1, sum2 + arr[n]);
     // }
 };

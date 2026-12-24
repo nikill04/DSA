@@ -25,136 +25,52 @@ Constraints:
 class Solution {
   public:
     int getMaxArea(vector<int> &arr) {
-        // Your code here
-        // 1) This one is optimal, TIME - O(n) & SPACE - O(n)
-        stack<pair<int, int>> s1, s2;
-        vector<int> vec1, vec2;
-        // vec1 => This is for previous Smaller element for the current one(i.e., Smaller on Left) 
-        // vec2 => This is for Next smaller element on right for the current one
-        vec2.resize(arr.size());
+        // code here
         
-        int maxi = 0;
+        int n = arr.size();
         
-        for(int i = 0 ; i < arr.size(); i++) {
-            while(!s1.empty() && s1.top().first >= arr[i]) {
-                s1.pop();
+        vector<int> vec1(n);
+        vector<int> vec2(n);
+        
+        stack<pair<int, int>> st1;
+        stack<pair<int, int>> st2;
+        
+        for(int i = n - 1; i >= 0; i--) {
+            while(!st1.empty() && arr[i] <= st1.top().first) {
+                st1.pop();
             }
-            if(s1.empty()) vec1.push_back(i + 1);
-            else vec1.push_back(i - s1.top().second);
-            s1.push({arr[i], i});
-        }
-        
-        for(int j = arr.size() - 1 ; j >= 0 ; j--) {
-            while(!s2.empty() && s2.top().first >= arr[j]) {
-                s2.pop();
-            }
-            if(s2.empty()) vec2[j] = (arr.size() - j) - 1;
-            else vec2[j] = (s2.top().second - j) - 1;
-            s2.push({arr[j], j});
             
-            maxi = max(maxi, arr[j] * (vec1[j] + vec2[j]));
+            if(st1.empty()) {
+                vec1[i] = n - i;
+            }
+            else {
+                vec1[i] = st1.top().second - i;
+            }
+            
+            st1.push({arr[i], i});
         }
         
-        return maxi;
+        for(int i = 0; i < n; i++) {
+            while(!st2.empty() && arr[i] <= st2.top().first) {
+                st2.pop();
+            }
+            
+            if(st2.empty()) {
+                vec2[i] = i;
+            }
+            else {
+                vec2[i] = i - st2.top().second - 1;
+            }
+            
+            st2.push({arr[i], i});
+        }
         
+        vector<int> vec3(n);
+        for(int i = 0; i < n; i++) {
+            vec3[i] = (vec1[i] + vec2[i]) * arr[i];
+        }
         
-        // 2) TIME - O(n^2) & SPACE - O(1), not optimal
-        // int i = 0, j = 0, z = 0, max = 0, count = 0;
-        // for( ; i < arr.size(); i++) {
-        //     count = 0;
-        //     int height = arr[i];
-        //     for(j = i ; j < arr.size(); j++) {
-        //         if(arr[j] < arr[i]) {
-        //             break;
-        //         }
-        //     }
-        //     for(z = i - 1; z >= 0; z--) {
-        //         if(arr[z] < arr[i]) {
-        //             break;
-        //         }
-        //         count++;
-        //     }
-        //     if(height * ((j - i) + count) > max) {
-        //         max = height * ((j - i) + count);
-        //     }
-        // }
-        // return max;
+        return *max_element(vec3.begin(), vec3.end());
+        
     }
 };
-
-
-
-
-
-/*
-long long getMaxArea(long long arr[], int n)
-  {
-  vector<int> left,right;
-  stack<pair<int,int>> s1,s2;
-  int pseudo_index =-1;
-  int pseudo_index1 =n;
-  for (int i=0;i<n;i++)
-  {
-    if (s1.size()==0)
-    {
-      left.push_back(pseudo_index);
-    }
-    else if (s1.size()>0 && s1.top().first<arr[i])
-    {
-      left.push_back(s1.top().second);
-    }
-    else if (s1.size()>0 && s1.top().first>=arr[i])
-    {
-       while(s1.size()>0 && s1.top().first>=arr[i])
-       {
-         s1.pop();
-       }
-      if (s1.size()==0)
-      {
-        left.push_back(pseudo_index);
-      }
-      else
-      {
-        left.push_back(s1.top().second);
-      }
-        
-      }
-  s1.push({arr[i],i});
-}
-for (int i=n-1;i>=0;i--)
-{
-  if (s2.size()==0)
-  {
-    right.push_back(pseudo_index1);
-  }
-  else if (s2.size()>0 && s2.top().first<arr[i])
-  {
-    right.push_back(s2.top().second);
-  }
-  else if (s2.size()>0 && s2.top().first >= arr[i])
-  {
-    while(s2.size()>0 && s2.top().first >= arr[i])
-    {
-      s2.pop();
-    }
-    if (s2.size()==0)
-    {
-      right.push_back(pseudo_index1);
-    }
-    else
-    {
-      right.push_back(s2.top().second);
-    }
-  }
-  s2.push({arr[i],i});
-}
-  
-reverse(right.begin(),right.end());
-    long long m=INT_MIN;
-    for (long long i=0;i<n;i++)
-    {
-      m=max(m,(right[i]-left[i]-1)*arr[i]); // taking max after finding area
-    }
-    return m;
-  }
-};    */

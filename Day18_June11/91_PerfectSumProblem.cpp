@@ -42,8 +42,8 @@ Explanation: The empty subset is the only subset with a sum of 0.               
             
             
         // APPROACH-3(OPTIMAL(TABULATION))
-            int count3 = helper3(arr, target, n);
-            return count3;
+            return helper3(arr, target, n);
+
             
         }
         
@@ -75,55 +75,55 @@ Explanation: The empty subset is the only subset with a sum of 0.               
         
         
         
-        void helper(vector<int> & arr, int target, int & count, int n) {
-            if(n<0){
-                return;
-            }
-            if(n==0){
-                if(target==0){
-                    count++;
-                }
-            }
+    //     void helper(vector<int> & arr, int target, int & count, int n) {
+    //         if(n<0){
+    //             return;
+    //         }
+    //         if(n==0){
+    //             if(target==0){
+    //                 count++;
+    //             }
+    //         }
             
             
-            // This below works fine, if there are no zeroes in the input array.
-            /* 
-            if(target == 0) {
-                count++;
-                return;
-            }
-            if(n <= 0) {
-                return;
-            }     */
+    //         // This below works fine, if there are no zeroes in the input array.
+    //         /* 
+    //         if(target == 0) {
+    //             count++;
+    //             return;
+    //         }
+    //         if(n <= 0) {
+    //             return;
+    //         }     */
             
             
-            if(arr[n - 1] <= target) {
-                helper(arr, target - arr[n - 1], count, n - 1);
-                helper(arr, target, count, n - 1);
-            }
-            else {
-                helper(arr, target, count, n - 1);
-            }
-        }
+    //         if(arr[n - 1] <= target) {
+    //             helper(arr, target - arr[n - 1], count, n - 1);
+    //             helper(arr, target, count, n - 1);
+    //         }
+    //         else {
+    //             helper(arr, target, count, n - 1);
+    //         }
+    //     }
         
-        int helper2(vector<int> & arr, int target, vector<vector<int>> & dp, int n) {
-            if(n == 0) {
-                if(target == 0) 
-                    return 1;
-                return 0;
-            }
+    //     int helper2(vector<int> & arr, int target, vector<vector<int>> & dp, int n) {
+    //         if(n == 0) {
+    //             if(target == 0) 
+    //                 return 1;
+    //             return 0;
+    //         }
             
-            if(dp[n][target] != -1) return dp[n][target];
+    //         if(dp[n][target] != -1) return dp[n][target];
             
-            int a, b = 0;
-            if(arr[n - 1] <= target) {
-                a = helper2(arr, target, dp, n - 1);
-                b = helper2(arr, target - arr[n - 1], dp, n - 1);
-            }
-            else {
-                a = helper2(arr, target, dp, n - 1);
-            }
+    //         int a, b = 0;
+    //         if(arr[n - 1] <= target) {
+    //             a = helper2(arr, target, dp, n - 1);
+    //             b = helper2(arr, target - arr[n - 1], dp, n - 1);
+    //         }
+    //         else {
+    //             a = helper2(arr, target, dp, n - 1);
+    //         }
         
-            return dp[n][target] = a + b;
-        }
+    //         return dp[n][target] = a + b;
+    //     }
     };

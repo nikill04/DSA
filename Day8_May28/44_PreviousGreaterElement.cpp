@@ -21,31 +21,28 @@ Output :        -1, 40, 30, 20      */
 class Solution {
   public:
     vector<int> preGreaterEle(vector<int>& arr) {
-        int n = arr.size();
-  
-        // initialize all PGEs as -1
-        vector<int> result(n, -1); 
+        //  code here
         
-        // stack to keep track of elements
-        stack<int> st; 
-
-        // traverse the array from left to right
-        for (int i = 0; i < n; i++) {
-            
-            // pop elements from stack which are <= current element
-            while (!st.empty() && st.top() <= arr[i]) {
+        int n = arr.size();
+        
+        vector<int> ans(n);
+        stack<int> st;
+        
+        for(int i = 0; i < n; i++) {
+            while(!st.empty() && arr[i] >= st.top()) {
                 st.pop();
             }
-
-            // if stack is not empty, top element is PGE
-            if (!st.empty()) {
-                result[i] = st.top();
+            
+            if(st.empty()) {
+                ans[i] = -1;
             }
-
-            // push current element onto stack
+            else {
+                ans[i] = st.top();
+            }
+            
             st.push(arr[i]);
         }
-
-        return result;
+        
+        return ans;
     }
 };

@@ -38,71 +38,85 @@ struct Node {
 
 */
 
+/*
+class Node {
+  public:
+    int data;
+    Node* next;
+    Node(int x) {
+        data = x;
+        next = nullptr;
+    }
+};
+*/
+
 class Solution {
   public:
-    Node* addTwoLists(Node* num1, Node* num2) {
+    Node* addTwoLists(Node* head1, Node* head2) {
         // code here
-        if(!num1) return num2;
-        else if(!num2) return num1;
-        
-        while(num1 != NULL && num1 -> data == 0) {
-            num1 = num1 -> next;
+        while(head1 && head1 -> data == 0) {
+            head1 = head1 -> next;
         }
-        while(num2 != NULL && num2 -> data == 0) {
-            num2 = num2 -> next;
+        while(head2 && head2 -> data == 0) {
+            head2 = head2 -> next;
         }
         
-        num1 = reverse(num1);
-        num2 = reverse(num2);
+        if(!head1 && !head2) return new Node(0);
+        if(!head1) return head2;
+        if(!head2) return head1;
         
-        Node* newNode = new Node(-1);
-        Node* newTail = newNode;
+        Node* reversedHead1 = reverseList(head1);
+        Node* reversedHead2 = reverseList(head2);
+        
+        // Node* newListHead = new Node(-1);
+        Node* newListHead = NULL;
         
         int carry = 0;
-        int sum;
-        while(num1 != NULL && num2 != NULL) {
-            sum = num1 -> data + num2 -> data + carry;
-            newTail -> next = new Node(sum % 10);
-            newTail = newTail -> next;
-            carry = sum / 10;
-            num1 = num1 -> next;
-            num2 = num2 -> next;
-        }
-
-        if(num1 || num2) { // i.e., if(num1 != NULL || num2 != NULL)
-            while(num2 != NULL) {
-                sum = carry + num2 -> data;
-                newTail -> next = new Node(sum % 10);
-                newTail = newTail -> next;
-                carry = sum / 10;
-                num2 = num2 -> next;
-            }
-            while(num1 != NULL) {
-                sum = carry + num1 -> data;
-                newTail -> next = new Node(sum % 10);
-                newTail = newTail -> next;
-                carry = sum / 10;
-                num1 = num1 -> next;
-            }
-            if(carry != 0) {
-                newTail -> next = new Node(carry);
-            }
-        } else if(num1 == NULL && num2 == NULL && carry != 0) {
-            newTail -> next = new Node(carry);
+        while(reversedHead1 || reversedHead2 || carry) {
+            int value = carry;
+            
+            if(reversedHead1) value += reversedHead1 -> data;
+            if(reversedHead2) value += reversedHead2 -> data;
+            
+            carry = value / 10;
+            Node* node = new Node(value % 10);
+            
+            // node -> next = newListHead -> next;
+            // newListHead -> next = node;
+            node -> next = newListHead;
+            newListHead = node;
+            
+            if(reversedHead1) reversedHead1 = reversedHead1 -> next;
+            if(reversedHead2) reversedHead2 = reversedHead2 -> next;
         }
         
-        newNode = newNode -> next;
-        newNode = reverse(newNode);
         
-        return newNode;
+        // return newListHead -> next;
+        return newListHead;
     }
     
-    Node* reverse(Node* head) {
-        if(head == NULL || head -> next == NULL) return head;
-        Node* temp = head -> next;
-        Node* newHead = reverse(head -> next);
-        temp -> next = head;
+    Node* reverseList(Node* head) {
+        if(!head || !(head -> next)) return head;
+        
+        Node* reversedHead = reverseList(head -> next);
+        
+        head -> next -> next = head;
         head -> next = NULL;
-        return newHead;
+        
+        return reversedHead;
     }
+
+    // Node* reverseList(Node* head) {
+    //     Node* prev = nullptr;
+
+    //     while(head) {
+    //         Node* next = head -> next;
+
+    //         head -> next = prev;
+    //         prev = head;
+    //         head = next;
+    //     }
+
+    //     return prev;
+    // }
 };

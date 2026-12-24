@@ -51,8 +51,6 @@ Sample output 2:
 
 
 
-
-
 int minSteps(pair<int, int> knightPosition, pair<int, int> targetPosition, int size) {
     // Write your code here.
 
@@ -62,106 +60,95 @@ int minSteps(pair<int, int> knightPosition, pair<int, int> targetPosition, int s
 
     if(knight == target) return 0;
 
-    queue<pair<int, int>> q;
-    q.push({knight.first, knight.second});
+    int dx[8] = {-2,-2,-1,-1,1,1,2,2};
+    int dy[8] = {-1,1,-2,2,-2,2,-1,1};
 
-    int i, j;
+    vector<vector<bool>> visited(size, vector<bool>(size, false));
+    queue<pair<int,int>> q;
+
+    q.push(knight);
+    visited[knight.first][knight.second] = true;
+
     int steps = 0;
-    vector<vector<int>> visited(size, vector<int>(size, -1));
-    visited[knight.first][knight.second] = 1;
 
-    while(!q.empty()) {
+    while (!q.empty()) {
         int levelSize = q.size();
         steps++;
 
-        while(levelSize--) {  // This loop is for making steps count increase one for each level not for every q.front() or simply every node. That's why wrapped the code in this while loop.
-            for(int k = 0; k < 8; k++) {
-                switch(k) {
-                    case 0 :
-                        i = q.front().first - 2;
-                        j = q.front().second - 1;
-                        break;
-                    case 1 :
-                        i = q.front().first - 2;
-                        j = q.front().second + 1;
-                        break;
-                    case 2 :
-                        i = q.front().first - 1;
-                        j = q.front().second - 2;
-                        break;
-                    case 3 :
-                        i = q.front().first - 1;
-                        j = q.front().second + 2;
-                        break;
-                    case 4 :
-                        i = q.front().first + 1;
-                        j = q.front().second - 2;
-                        break;
-                    case 5 :
-                        i = q.front().first + 1;
-                        j = q.front().second + 2;
-                        break;
-                    case 6 :
-                        i = q.front().first + 2;
-                        j = q.front().second - 1;
-                        break;
-                    case 7 :
-                        i = q.front().first + 2;
-                        j = q.front().second + 1;
-                }
-
-                if(i == target.first && j == target.second) return steps;
-
-                if(i < 0 || j < 0 || i >= size || j >= size || visited[i][j] == 1) {
-                    continue;
-                }
-
-                q.push({i, j});
-                visited[i][j] = 1;
-            }
-            
+        while (levelSize--) {
+            // auto [x, y] = q.front();
+            int x = q.front().first;
+            int y = q.front().second;
             q.pop();
+
+            for (int k = 0; k < 8; k++) {
+                int nx = x + dx[k];
+                int ny = y + dy[k];
+
+                if (nx < 0 || ny < 0 || nx >= size || ny >= size) continue;
+                if (visited[nx][ny]) continue;
+                if (nx == target.first && ny == target.second) return steps;
+
+                q.push({nx, ny});
+                visited[nx][ny] = true;
+            }
         }
-        
     }
-
     return -1;
-
-
-    // The same code as above, just a simple change instead of big switch case, we just replaced reaminig all as it is same.
-    
-    // int dx[8] = {-2,-2,-1,-1,1,1,2,2};
-    // int dy[8] = {-1,1,-2,2,-2,2,-1,1};
-
-    // vector<vector<char>> visited(size, vector<char>(size, 0));
-    // queue<pair<int,int>> q;
-
-    // q.push(knight);
-    // visited[knight.first][knight.second] = 1;
-
-    // int steps = 0;
-
-    // while (!q.empty()) {
-    //     int levelSize = q.size();
-    //     steps++;
-
-    //     while (levelSize--) {
-    //         auto [x, y] = q.front();
-    //         q.pop();
-
-    //         for (int k = 0; k < 8; k++) {
-    //             int nx = x + dx[k];
-    //             int ny = y + dy[k];
-
-    //             if (nx < 0 || ny < 0 || nx >= size || ny >= size) continue;
-    //             if (visited[nx][ny]) continue;
-    //             if (nx == target.first && ny == target.second) return steps;
-
-    //             visited[nx][ny] = 1;
-    //             q.push({nx, ny});
-    //         }
-    //     }
-    // }
-    // return -1;
 }
 
+
+//  while(!q.empty()) {
+//         int levelSize = q.size();
+//         steps++;
+
+//         while(levelSize--) {  // This loop is for making steps count increase one for each level not for every q.front() or simply every node. That's why wrapped the code in this while loop.
+//             for(int k = 0; k < 8; k++) {
+//                 switch(k) {
+//                     case 0 :
+//                         i = q.front().first - 2;
+//                         j = q.front().second - 1;
+//                         break;
+//                     case 1 :
+//                         i = q.front().first - 2;
+//                         j = q.front().second + 1;
+//                         break;
+//                     case 2 :
+//                         i = q.front().first - 1;
+//                         j = q.front().second - 2;
+//                         break;
+//                     case 3 :
+//                         i = q.front().first - 1;
+//                         j = q.front().second + 2;
+//                         break;
+//                     case 4 :
+//                         i = q.front().first + 1;
+//                         j = q.front().second - 2;
+//                         break;
+//                     case 5 :
+//                         i = q.front().first + 1;
+//                         j = q.front().second + 2;
+//                         break;
+//                     case 6 :
+//                         i = q.front().first + 2;
+//                         j = q.front().second - 1;
+//                         break;
+//                     case 7 :
+//                         i = q.front().first + 2;
+//                         j = q.front().second + 1;
+//                 }
+
+//                 if(i == target.first && j == target.second) return steps;
+
+//                 if(i < 0 || j < 0 || i >= size || j >= size || visited[i][j] == 1) {
+//                     continue;
+//                 }
+
+//                 q.push({i, j});
+//                 visited[i][j] = 1;
+//             }
+            
+//             q.pop();
+//         }
+        
+//     }

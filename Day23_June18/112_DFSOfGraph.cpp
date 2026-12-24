@@ -40,8 +40,8 @@ class Solution {
         
         vector<int> traversed(adj.size(), 0);
         
-        stack<int> st;
-        st.push(0);
+        // stack<int> st;
+        // st.push(0);
         
         // The below commented code doesn't work properly. 
         // while(!st.empty()) {

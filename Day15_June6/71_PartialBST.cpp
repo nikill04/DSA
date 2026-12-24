@@ -97,7 +97,7 @@ For the root node, all the nodes in the right subtree (5) are greater than 3. Bu
 bool Helper(BinaryTreeNode<int> *root, int min, int max) {
     if(root == NULL) return true;
 
-    if(root -> data <= max && root -> data > min) {
+    if(root -> data <= max && root -> data >= min) {
         bool a = Helper(root -> left, min, root -> data);
         bool b = Helper(root -> right, root -> data, max);
         return a && b;
